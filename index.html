@@ -555,9 +555,9 @@
   </nav>
 
   <script>
-    var STORAGE_KEY = "lean_mass_tracker_v2";
+    const STORAGE_KEY = "lean_mass_tracker_v2";
 
-    var ALTERNATIVES = {
+    const ALTERNATIVES = {
       press: [
         { name: "머신 체스트 프레스", pattern: "press", tag: "기구 대기/어깨 보호", topW: 85, reps: 8, rest: 120 },
         { name: "덤벨 플랫 프레스", pattern: "press", tag: "가동범위/관절 보호", topW: 30, reps: 8, rest: 120 }
@@ -580,34 +580,26 @@
       ]
     };
 
-    function makeTopSets(topW, topR, backW, backR, backCount, warm1W, warm2W) {
-      if (typeof backCount === "undefined") backCount = 2;
-      if (typeof warm1W === "undefined") warm1W = 0;
-      if (typeof warm2W === "undefined") warm2W = 0;
-      var sets = [];
+    function makeTopSets(topW, topR, backW, backR, backCount = 2, warm1W = 0, warm2W = 0) {
+      const sets = [];
       if (warm1W > 0) sets.push({ tag: "W", w: warm1W, r: 8, done: false });
       if (warm2W > 0) sets.push({ tag: "W", w: warm2W, r: 4, done: false });
       sets.push({ tag: "T", w: topW, r: topR, done: false });
-      for (var i = 0; i < backCount; i++) {
+      for (let i = 0; i < backCount; i++) {
         sets.push({ tag: "B", w: backW, r: backR, done: false });
       }
       return sets;
     }
 
     function makeStraightSets(w, r, count) {
-      var sets = [];
-      for (var i = 0; i < count; i++) {
-        sets.push({ tag: "S", w: w, r: r, done: false });
-      }
-      return sets;
+      return Array.from({ length: count }, () => ({ tag: "S", w, r, done: false }));
     }
 
-    // 3사이클 × 4일 분할 루틴 (가슴 벤치 90kg / 인클라인 덤벨 22kg 기준 복원 + 메인 종목 로테이션)
-    var CYCLE_ROUTINES = {
+    const CYCLE_ROUTINES = {
       1: {
         1: { label: "Day 1", sub: "가슴·측면·삼두", exercises: [
-          { name: "바벨 벤치프레스", pattern: "press", useTopRamp: true, targetMin: 5, targetMax: 6, rest: 150, sets: makeTopSets(90, 5, 75, 8, 2, 50, 70) },
-          { name: "인클라인 덤벨프레스", pattern: "press", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeTopSets(22, 9, 20, 12, 1, 15, 0) },
+          { name: "바벨 벤치프레스", pattern: "press", useTopRamp: true, targetMin: 5, targetMax: 6, rest: 150, sets: makeTopSets(85, 6, 75, 8, 2, 50, 70) },
+          { name: "인클라인 덤벨프레스", pattern: "press", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeTopSets(25, 9, 20, 12, 1, 15, 0) },
           { name: "사이드 레터럴 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(10, 15, 4) },
           { name: "트라이셉스 푸쉬다운", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(25, 14, 3) }
         ]},
@@ -633,7 +625,7 @@
         ]}
       },
       2: {
-        1: { label: "Day 1", sub: "가슴(인클라인)·팔", exercises: [
+        1: { label: "Day 1", sub: "가슴·측면·삼두", exercises: [
           { name: "인클라인 바벨 프레스", pattern: "press", useTopRamp: true, targetMin: 5, targetMax: 7, rest: 150, sets: makeTopSets(75, 6, 65, 8, 2, 45, 60) },
           { name: "딥스 (가슴 집중)", pattern: "press", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeTopSets(10, 9, 0, 12, 2, 0, 0) },
           { name: "머신 레터럴 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(35, 14, 4) },
@@ -652,7 +644,7 @@
           { name: "시티드 레그 컬", pattern: "hinge", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 75, sets: makeStraightSets(40, 14, 3) },
           { name: "레그 익스텐션", pattern: "squat", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(45, 14, 2) }
         ]},
-        4: { label: "Day 4", sub: "어깨(밀프)·팔", exercises: [
+        4: { label: "Day 4", sub: "어깨·상체·팔", exercises: [
           { name: "바벨 밀리터리 프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeTopSets(50, 7, 45, 9, 2, 30, 40) },
           { name: "덤벨 사이드 레터럴", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(10, 15, 4) },
           { name: "인클라인 케이블 플라이", pattern: "press", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(15, 14, 3) },
@@ -690,7 +682,7 @@
       }
     };
 
-    var DIET_ITEMS = [
+    const DIET_ITEMS = [
       { id: "breakfast", title: "아침 간편 고단백", sub: "쉐이크 / 그릭요거트 / 계란" },
       { id: "lunch", title: "점심 일반식 고정", sub: "밥·국·반찬 정상 식사" },
       { id: "dinner", title: "저녁 단백질 중심", sub: "탄수화물 소량 + 단백질 위주" },
@@ -704,47 +696,41 @@
 
     function loadState() {
       try {
-        var raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return { workouts: [], diets: {}, swaps: [] };
-        var p = JSON.parse(raw);
+        const p = JSON.parse(raw);
         return {
           workouts: Array.isArray(p.workouts) ? p.workouts : [],
           diets: p.diets && typeof p.diets === "object" ? p.diets : {},
           swaps: Array.isArray(p.swaps) ? p.swaps : []
         };
-      } catch (e) {
+      } catch {
         return { workouts: [], diets: {}, swaps: [] };
       }
     }
 
-    var state = loadState();
-    var currentDay = 1;
-    var currentCycle = 1;
-    var sessionExercises = [];
-    var swapTargetIdx = null;
-    var timerInterval = null;
-    var timerSec = 0;
+    let state = loadState();
+    let currentDay = 1;
+    let currentCycle = 1;
+    let sessionExercises = [];
+    let swapTargetIdx = null;
+    let timerInterval = null;
+    let timerSec = 0;
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function toast(msg) {
-      var el = document.getElementById("toast");
+      const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(function() { el.classList.remove("show"); }, 1800);
-    }
-
-    function pad2(n) {
-      return n < 10 ? "0" + n : "" + n;
+      setTimeout(() => el.classList.remove("show"), 1800);
     }
 
     function todayStr() {
-      var d = new Date();
-      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function calc1RM(w, r) {
@@ -752,30 +738,22 @@
       return r === 1 ? w : Math.round(w * (1 + r / 30) * 10) / 10;
     }
 
-    function findTopSet(sets) {
-      for (var i = 0; i < sets.length; i++) {
-        if (sets[i].tag === "T") return sets[i];
-      }
-      return null;
-    }
-
     function applyTopRamp(ex) {
-      var topSet = findTopSet(ex.sets);
+      const topSet = ex.sets.find(s => s.tag === "T");
       if (!topSet) return;
-      var topW = Number(topSet.w) || 0;
-      var topR = Number(topSet.r) || 8;
+      const topW = Number(topSet.w) || 0;
+      const topR = Number(topSet.r) || 8;
       if (topW <= 0) return;
 
-      var backR = Math.min(15, topR + 3);
-      var backW = round5(topW * 0.85);
-      var wIdx = 0;
-      var warmFactors = [0.55, 0.75];
-      var warmReps = [8, 4];
+      const backR = Math.min(15, topR + 3);
+      const backW = round5(topW * 0.85);
+      let wIdx = 0;
+      const warmFactors = [0.55, 0.75];
+      const warmReps = [8, 4];
 
-      for (var i = 0; i < ex.sets.length; i++) {
-        var s = ex.sets[i];
+      ex.sets.forEach(s => {
         if (s.tag === "W") {
-          var factor = warmFactors[wIdx] || 0.65;
+          const factor = warmFactors[wIdx] || 0.65;
           s.w = round5(topW * factor);
           s.r = warmReps[wIdx] || 6;
           wIdx++;
@@ -783,77 +761,56 @@
           s.w = backW;
           s.r = backR;
         }
-      }
+      });
     }
 
     function getRecommendation(ex) {
-      var sorted = state.workouts.slice().sort(function(a, b) {
-        return (b.date || "").localeCompare(a.date || "");
-      });
+      const sorted = [...state.workouts].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
       // 1순위: 동일 종목명 직전 기록
-      for (var i = 0; i < sorted.length; i++) {
-        var w = sorted[i];
-        var exList = w.exercises || [];
-        for (var j = 0; j < exList.length; j++) {
-          var found = exList[j];
-          if (found.name === ex.name && found.sets && found.sets.length) {
-            var top = findTopSet(found.sets) || found.sets[found.sets.length - 1];
-            var refW = Number(top.w) || 0;
-            var refR = Number(top.r) || 0;
-            var tMax = ex.targetMax || 10;
-            var tMin = ex.targetMin || 6;
-            var step = ex.useTopRamp ? 5 : 0;
-            if (refR >= tMax && step > 0) return { source: "동일종목", action: "up", recW: refW + step, delta: "+" + step + "kg", refW: refW, refR: refR };
-            if (refR <= tMin - 2 && refW >= step && step > 0) return { source: "동일종목", action: "down", recW: refW - step, delta: "-" + step + "kg", refW: refW, refR: refR };
-            return { source: "동일종목", action: "hold", recW: refW, delta: "유지", refW: refW, refR: refR };
-          }
+      for (const w of sorted) {
+        const found = (w.exercises || []).find(e => e.name === ex.name);
+        if (found && found.sets?.length) {
+          const top = found.sets.find(s => s.tag === "T") || found.sets.at(-1);
+          const refW = Number(top.w) || 0;
+          const refR = Number(top.r) || 0;
+          const tMax = ex.targetMax || 10;
+          const tMin = ex.targetMin || 6;
+          const step = ex.useTopRamp ? 5 : 0;
+          if (refR >= tMax && step > 0) return { source: "동일종목", action: "up", recW: refW + step, delta: `+${step}kg`, refW, refR };
+          if (refR <= tMin - 2 && refW >= step && step > 0) return { source: "동일종목", action: "down", recW: refW - step, delta: `-${step}kg`, refW, refR };
+          return { source: "동일종목", action: "hold", recW: refW, delta: "유지", refW, refR };
         }
       }
 
       // 2순위: 동일 패턴 그룹 직전 기록 (사이클 로테이션·교체 이어받기)
-      for (var k = 0; k < sorted.length; k++) {
-        var wk = sorted[k];
-        var exList2 = wk.exercises || [];
-        for (var m = 0; m < exList2.length; m++) {
-          var f2 = exList2[m];
-          if (f2.pattern === ex.pattern && f2.sets && f2.sets.length) {
-            var top2 = findTopSet(f2.sets) || f2.sets[f2.sets.length - 1];
-            var baseW = Number(top2.w) || 0;
-            var inherited = ex.useTopRamp ? round5(baseW * 0.9) : baseW;
-            return { source: f2.name + " 연계", action: "hold", recW: inherited, delta: "패턴연계", refW: baseW, refR: Number(top2.r) || 0 };
-          }
+      for (const w of sorted) {
+        const found = (w.exercises || []).find(e => e.pattern === ex.pattern);
+        if (found && found.sets?.length) {
+          const top = found.sets.find(s => s.tag === "T") || found.sets.at(-1);
+          const baseW = Number(top.w) || 0;
+          const inherited = ex.useTopRamp ? round5(baseW * 0.9) : baseW;
+          return { source: `${found.name} 연계`, action: "hold", recW: inherited, delta: "패턴연계", refW: baseW, refR: Number(top.r) || 0 };
         }
       }
 
       return null;
     }
 
-    function loadRoutine(day, cycle) {
-      if (typeof day === "undefined") day = currentDay;
-      if (typeof cycle === "undefined") cycle = currentCycle;
+    function loadRoutine(day = currentDay, cycle = currentCycle) {
       currentDay = day;
       currentCycle = cycle;
-      var cObj = CYCLE_ROUTINES[cycle] || CYCLE_ROUTINES[1];
-      var tpl = cObj[day] || CYCLE_ROUTINES[1][day];
-      sessionExercises = [];
-      for (var i = 0; i < tpl.exercises.length; i++) {
-        var ex = tpl.exercises[i];
-        var newSets = [];
-        for (var s = 0; s < ex.sets.length; s++) {
-          newSets.push({ tag: ex.sets[s].tag, w: ex.sets[s].w, r: ex.sets[s].r, done: false });
-        }
-        sessionExercises.push({
-          name: ex.name,
-          pattern: ex.pattern,
-          useTopRamp: !!ex.useTopRamp,
-          targetMin: ex.targetMin,
-          targetMax: ex.targetMax,
-          rest: ex.rest,
-          custom: false,
-          sets: newSets
-        });
-      }
+      const tpl = CYCLE_ROUTINES[cycle]?.[day] || CYCLE_ROUTINES[1][day];
+      sessionExercises = tpl.exercises.map(ex => ({
+        name: ex.name,
+        pattern: ex.pattern,
+        useTopRamp: !!ex.useTopRamp,
+        targetMin: ex.targetMin,
+        targetMax: ex.targetMax,
+        rest: ex.rest,
+        custom: false,
+        sets: ex.sets.map(s => ({ ...s, done: false }))
+      }));
       renderDayTabs();
       renderCycleTabs();
       renderExercises();
@@ -861,106 +818,83 @@
     }
 
     function renderDayTabs() {
-      var wrap = document.getElementById("dayTabs");
-      var html = "";
-      for (var d = 1; d <= 4; d++) {
-        var info = CYCLE_ROUTINES[currentCycle][d];
-        var cls = d === currentDay ? "day-tab active" : "day-tab";
-        html += '<button class="' + cls + '" data-day="' + d + '">' + info.label + '<span>' + info.sub + '</span></button>';
-      }
-      wrap.innerHTML = html;
-      var btns = wrap.querySelectorAll(".day-tab");
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].addEventListener("click", function() {
-          loadRoutine(Number(this.getAttribute("data-day")), currentCycle);
-        });
-      }
+      const wrap = document.getElementById("dayTabs");
+      wrap.innerHTML = [1, 2, 3, 4].map(d => {
+        const info = CYCLE_ROUTINES[currentCycle][d];
+        return `<button class="day-tab ${d === currentDay ? "active" : ""}" data-day="${d}">${info.label}<span>${info.sub}</span></button>`;
+      }).join("");
+      wrap.querySelectorAll(".day-tab").forEach(btn => {
+        btn.addEventListener("click", () => loadRoutine(Number(btn.dataset.day), currentCycle));
+      });
     }
 
     function renderCycleTabs() {
-      var btns = document.querySelectorAll(".cycle-btn");
-      for (var i = 0; i < btns.length; i++) {
-        var c = Number(btns[i].getAttribute("data-cycle"));
-        if (c === currentCycle) btns[i].classList.add("active");
-        else btns[i].classList.remove("active");
-      }
+      document.querySelectorAll(".cycle-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.cycle) === currentCycle);
+      });
     }
 
     function renderExercises() {
-      var list = document.getElementById("exerciseList");
-      var html = "";
-
-      for (var i = 0; i < sessionExercises.length; i++) {
-        var ex = sessionExercises[i];
-        var rec = getRecommendation(ex);
-        var badges = '<span class="badge">' + currentCycle + '사이클</span>';
-        if (ex.custom) badges += '<span class="badge custom">수동 추가</span>';
+      const list = document.getElementById("exerciseList");
+      list.innerHTML = sessionExercises.map((ex, i) => {
+        const rec = getRecommendation(ex);
+        let badges = `<span class="badge">${currentCycle}사이클</span>`;
+        if (ex.custom) badges += `<span class="badge custom">수동 추가</span>`;
         if (rec) {
-          var cls = rec.action === "up" ? "up" : rec.action === "down" ? "down" : "hold";
-          var icon = rec.action === "up" ? "▲" : rec.action === "down" ? "▼" : "●";
-          badges += '<span class="badge">' + rec.source + ' ' + rec.refW + 'kg×' + rec.refR + '</span>';
-          badges += '<span class="badge ' + cls + '">추천 ' + icon + ' ' + rec.recW + 'kg (' + rec.delta + ')</span>';
+          const cls = rec.action === "up" ? "up" : rec.action === "down" ? "down" : "hold";
+          const icon = rec.action === "up" ? "▲" : rec.action === "down" ? "▼" : "●";
+          badges += `<span class="badge">${rec.source} ${rec.refW}kg×${rec.refR}</span>`;
+          badges += `<span class="badge ${cls}">추천 ${icon} ${rec.recW}kg (${rec.delta})</span>`;
         } else {
-          badges += '<span class="badge">첫 기록</span>';
+          badges += `<span class="badge">첫 기록</span>`;
         }
 
-        var setsHtml = "";
-        for (var si = 0; si < ex.sets.length; si++) {
-          var s = ex.sets[si];
-          var tag = s.tag || "S";
-          var doneCls = s.done ? "check-btn done" : "check-btn";
-          var doneTxt = s.done ? "✓" : "완료";
-          setsHtml +=
-            '<div class="set-row">' +
-              '<div class="set-tag ' + tag + '">' + (s.tag || (si + 1)) + '</div>' +
-              '<div class="input-wrap">' +
-                '<input type="number" step="5" value="' + s.w + '" data-ex="' + i + '" data-set="' + si + '" data-field="w" />' +
-                '<span class="unit">kg</span>' +
-              '</div>' +
-              '<div class="input-wrap">' +
-                '<input type="number" step="1" value="' + s.r + '" data-ex="' + i + '" data-set="' + si + '" data-field="r" />' +
-                '<span class="unit">회</span>' +
-              '</div>' +
-              '<button class="' + doneCls + '" data-ex="' + i + '" data-set="' + si + '" data-action="toggle">' + doneTxt + '</button>' +
-            '</div>';
-        }
+        const setsHtml = ex.sets.map((s, si) => `
+          <div class="set-row">
+            <div class="set-tag ${s.tag || "S"}">${s.tag || (si + 1)}</div>
+            <div class="input-wrap">
+              <input type="number" step="5" value="${s.w}" data-ex="${i}" data-set="${si}" data-field="w" />
+              <span class="unit">kg</span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" step="1" value="${s.r}" data-ex="${i}" data-set="${si}" data-field="r" />
+              <span class="unit">회</span>
+            </div>
+            <button class="check-btn ${s.done ? "done" : ""}" data-ex="${i}" data-set="${si}" data-action="toggle">${s.done ? "✓" : "완료"}</button>
+          </div>
+        `).join("");
 
-        var recBtn = rec ? '<button class="btn btn-sm btn-green" data-ex="' + i + '" data-action="applyRec">추천 적용</button>' : '';
-        var rampBtn = ex.useTopRamp ? '<button class="btn btn-sm" data-ex="' + i + '" data-action="calcRamp">탑셋→W/B 계산</button>' : '';
+        return `
+          <div class="card">
+            <div class="ex-head">
+              <div>
+                <div class="ex-name">${ex.name}</div>
+                <div class="ex-meta">목표 ${ex.targetMin}~${ex.targetMax}회 · 휴식 ${ex.rest}초</div>
+              </div>
+              <div class="ex-actions">
+                ${rec ? `<button class="btn btn-sm btn-green" data-ex="${i}" data-action="applyRec">추천 적용</button>` : ""}
+                <button class="btn btn-sm" data-ex="${i}" data-action="swapEx">교체</button>
+                <button class="btn btn-sm btn-danger" data-ex="${i}" data-action="removeEx">삭제</button>
+              </div>
+            </div>
+            <div class="badge-row">${badges}</div>
+            <div class="set-table">${setsHtml}</div>
+            <div class="set-actions">
+              ${ex.useTopRamp ? `<button class="btn btn-sm" data-ex="${i}" data-action="calcRamp">탑셋→W/B 계산</button>` : ""}
+              <button class="btn btn-sm" data-ex="${i}" data-action="addSet">+ 세트</button>
+              <button class="btn btn-sm" data-ex="${i}" data-action="removeSet">- 세트</button>
+            </div>
+          </div>
+        `;
+      }).join("");
 
-        html +=
-          '<div class="card">' +
-            '<div class="ex-head">' +
-              '<div>' +
-                '<div class="ex-name">' + ex.name + '</div>' +
-                '<div class="ex-meta">목표 ' + ex.targetMin + '~' + ex.targetMax + '회 · 휴식 ' + ex.rest + '초</div>' +
-              '</div>' +
-              '<div class="ex-actions">' +
-                recBtn +
-                '<button class="btn btn-sm" data-ex="' + i + '" data-action="swapEx">교체</button>' +
-                '<button class="btn btn-sm btn-danger" data-ex="' + i + '" data-action="removeEx">삭제</button>' +
-              '</div>' +
-            '</div>' +
-            '<div class="badge-row">' + badges + '</div>' +
-            '<div class="set-table">' + setsHtml + '</div>' +
-            '<div class="set-actions">' +
-              rampBtn +
-              '<button class="btn btn-sm" data-ex="' + i + '" data-action="addSet">+ 세트</button>' +
-              '<button class="btn btn-sm" data-ex="' + i + '" data-action="removeSet">- 세트</button>' +
-            '</div>' +
-          '</div>';
-      }
-
-      list.innerHTML = html;
-
-      var inputs = list.querySelectorAll("input");
-      for (var k = 0; k < inputs.length; k++) {
-        inputs[k].addEventListener("change", function() {
-          var exIdx = Number(this.getAttribute("data-ex"));
-          var setIdx = Number(this.getAttribute("data-set"));
-          var field = this.getAttribute("data-field");
-          var ex = sessionExercises[exIdx];
-          ex.sets[setIdx][field] = Number(this.value) || 0;
+      list.querySelectorAll("input").forEach(inp => {
+        inp.addEventListener("change", e => {
+          const exIdx = Number(e.target.dataset.ex);
+          const setIdx = Number(e.target.dataset.set);
+          const field = e.target.dataset.field;
+          const ex = sessionExercises[exIdx];
+          ex.sets[setIdx][field] = Number(e.target.value) || 0;
 
           if (document.getElementById("autoTopToggle").checked && ex.useTopRamp && ex.sets[setIdx].tag === "T") {
             applyTopRamp(ex);
@@ -969,15 +903,14 @@
           }
           updateSummary();
         });
-      }
+      });
 
-      var actBtns = list.querySelectorAll("button[data-action]");
-      for (var b = 0; b < actBtns.length; b++) {
-        actBtns[b].addEventListener("click", function() {
-          var exIdx = Number(this.getAttribute("data-ex"));
-          var setIdx = Number(this.getAttribute("data-set"));
-          var action = this.getAttribute("data-action");
-          var ex = sessionExercises[exIdx];
+      list.querySelectorAll("button[data-action]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const exIdx = Number(e.currentTarget.dataset.ex);
+          const setIdx = Number(e.currentTarget.dataset.set);
+          const action = e.currentTarget.dataset.action;
+          const ex = sessionExercises[exIdx];
 
           if (action === "toggle") {
             ex.sets[setIdx].done = !ex.sets[setIdx].done;
@@ -987,9 +920,9 @@
           } else if (action === "calcRamp") {
             applyTopRamp(ex);
             renderExercises();
-            toast(ex.name + " 웜업·백오프 재계산 완료");
+            toast(`${ex.name} 웜업·백오프 재계산 완료`);
           } else if (action === "addSet") {
-            var last = ex.sets.length ? ex.sets[ex.sets.length - 1] : { tag: "B", w: 40, r: 10 };
+            const last = ex.sets.at(-1) || { tag: "B", w: 40, r: 10 };
             ex.sets.push({ tag: last.tag, w: last.w, r: last.r, done: false });
             renderExercises();
             updateSummary();
@@ -1006,103 +939,96 @@
           } else if (action === "swapEx") {
             openSwapModal(exIdx);
           } else if (action === "applyRec") {
-            var rec = getRecommendation(ex);
+            const rec = getRecommendation(ex);
             if (rec) {
-              var tSet = findTopSet(ex.sets);
+              const tSet = ex.sets.find(s => s.tag === "T");
               if (tSet) {
                 tSet.w = rec.recW;
                 if (ex.useTopRamp) applyTopRamp(ex);
               } else {
-                for (var s = 0; s < ex.sets.length; s++) ex.sets[s].w = rec.recW;
+                ex.sets.forEach(s => { s.w = rec.recW; });
               }
               renderExercises();
               updateSummary();
-              toast(ex.name + ": " + rec.recW + "kg 적용");
+              toast(`${ex.name}: ${rec.recW}kg 적용`);
             }
           }
         });
-      }
+      });
     }
 
     function openSwapModal(exIdx) {
       swapTargetIdx = exIdx;
-      var ex = sessionExercises[exIdx];
-      var list = ALTERNATIVES[ex.pattern] || ALTERNATIVES.accessory;
-      document.getElementById("swapDesc").textContent = "'" + ex.name + "' 대체 종목을 선택하세요.";
-      var html = "";
-      for (var i = 0; i < list.length; i++) {
-        var opt = list[i];
-        html +=
-          '<button class="swap-option" data-opt="' + i + '">' +
-            '<div class="swap-tag">' + opt.tag + '</div>' +
-            '<div style="font-size:14px; font-weight:700; margin-top:2px;">' + opt.name + '</div>' +
-            '<div style="font-size:11px; color:var(--muted);">기준 ' + opt.topW + 'kg × ' + opt.reps + '회 · 휴식 ' + opt.rest + '초</div>' +
-          '</button>';
-      }
-      document.getElementById("swapOptions").innerHTML = html;
+      const ex = sessionExercises[exIdx];
+      const list = ALTERNATIVES[ex.pattern] || ALTERNATIVES.accessory;
+      document.getElementById("swapDesc").textContent = `'${ex.name}' 대체 종목을 선택하세요.`;
+      document.getElementById("swapOptions").innerHTML = list.map((opt, idx) => `
+        <button class="swap-option" data-opt="${idx}">
+          <div class="swap-tag">${opt.tag}</div>
+          <div style="font-size:14px; font-weight:700; margin-top:2px;">${opt.name}</div>
+          <div style="font-size:11px; color:var(--muted);">기준 ${opt.topW}kg × ${opt.reps}회 · 휴식 ${opt.rest}초</div>
+        </button>
+      `).join("");
 
-      var optBtns = document.querySelectorAll(".swap-option");
-      for (var k = 0; k < optBtns.length; k++) {
-        optBtns[k].addEventListener("click", function() {
-          var opt = list[Number(this.getAttribute("data-opt"))];
-          var prevName = ex.name;
+      document.querySelectorAll(".swap-option").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const opt = list[Number(btn.dataset.opt)];
+          const prevName = ex.name;
           ex.name = opt.name;
           ex.pattern = opt.pattern;
           ex.rest = opt.rest;
           ex.custom = true;
           if (ex.useTopRamp) {
-            var tSet = findTopSet(ex.sets);
+            const tSet = ex.sets.find(s => s.tag === "T");
             if (tSet) tSet.w = opt.topW;
             applyTopRamp(ex);
           } else {
-            for (var s = 0; s < ex.sets.length; s++) ex.sets[s].w = opt.topW;
+            ex.sets.forEach(s => { s.w = opt.topW; });
           }
           state.swaps.unshift({ date: todayStr(), from: prevName, to: opt.name, pattern: opt.pattern });
           saveState();
           document.getElementById("swapModal").classList.remove("show");
           renderExercises();
           updateSummary();
-          toast(prevName + " → " + opt.name + " 교체됨");
+          toast(`${prevName} → ${opt.name} 교체됨`);
         });
-      }
+      });
       document.getElementById("swapModal").classList.add("show");
     }
 
-    document.getElementById("closeSwapModalBtn").addEventListener("click", function() {
+    document.getElementById("closeSwapModalBtn").addEventListener("click", () => {
       document.getElementById("swapModal").classList.remove("show");
     });
 
     function updateSummary() {
-      var vol = 0, doneCount = 0, totalCount = 0, max1RM = 0;
-      for (var i = 0; i < sessionExercises.length; i++) {
-        var sets = sessionExercises[i].sets;
-        for (var j = 0; j < sets.length; j++) {
-          var s = sets[j];
+      let vol = 0, doneCount = 0, totalCount = 0, max1RM = 0;
+      sessionExercises.forEach(ex => {
+        ex.sets.forEach(s => {
           totalCount++;
           if (s.done) {
             doneCount++;
             vol += (Number(s.w) || 0) * (Number(s.r) || 0);
-            var rm = calc1RM(Number(s.w) || 0, Number(s.r) || 0);
+            const rm = calc1RM(Number(s.w) || 0, Number(s.r) || 0);
             if (rm > max1RM) max1RM = rm;
           }
-        }
-      }
-      document.getElementById("statVolume").textContent = Math.round(vol).toLocaleString() + "kg";
-      document.getElementById("statSets").textContent = doneCount + "/" + totalCount;
-      document.getElementById("stat1RM").textContent = max1RM + "kg";
+        });
+      });
+      document.getElementById("statVolume").textContent = `${Math.round(vol).toLocaleString()}kg`;
+      document.getElementById("statSets").textContent = `${doneCount}/${totalCount}`;
+      document.getElementById("stat1RM").textContent = `${max1RM}kg`;
     }
 
     function startTimer(sec) {
       clearInterval(timerInterval);
       timerSec = sec;
       document.getElementById("timerBar").classList.add("show");
-      function draw() {
-        var m = pad2(Math.floor(timerSec / 60));
-        var s = pad2(timerSec % 60);
-        document.getElementById("timerText").textContent = m + ":" + s;
-      }
+      const draw = () => {
+        const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+        const s = String(timerSec % 60).padStart(2, "0");
+        document.getElementById("timerText").textContent = `${m}:${s}`;
+      };
       draw();
-      timerInterval = setInterval(function() {
+      timerInterval = setInterval(() => {
         timerSec--;
         if (timerSec <= 0) {
           clearInterval(timerInterval);
@@ -1114,148 +1040,124 @@
       }, 1000);
     }
 
-    document.getElementById("timerAdd30").addEventListener("click", function() { timerSec += 30; });
-    document.getElementById("timerStop").addEventListener("click", function() {
+    document.getElementById("timerAdd30").addEventListener("click", () => { timerSec += 30; });
+    document.getElementById("timerStop").addEventListener("click", () => {
       clearInterval(timerInterval);
       document.getElementById("timerBar").classList.remove("show");
     });
 
-    var cycleBtns = document.querySelectorAll(".cycle-btn");
-    for (var cb = 0; cb < cycleBtns.length; cb++) {
-      cycleBtns[cb].addEventListener("click", function() {
-        loadRoutine(currentDay, Number(this.getAttribute("data-cycle")));
-      });
-    }
+    document.querySelectorAll(".cycle-btn").forEach(btn => {
+      btn.addEventListener("click", () => loadRoutine(currentDay, Number(btn.dataset.cycle)));
+    });
 
-    document.getElementById("applyAllBtn").addEventListener("click", function() {
-      var applied = 0;
-      for (var i = 0; i < sessionExercises.length; i++) {
-        var ex = sessionExercises[i];
-        var rec = getRecommendation(ex);
+    document.getElementById("applyAllBtn").addEventListener("click", () => {
+      let applied = 0;
+      sessionExercises.forEach(ex => {
+        const rec = getRecommendation(ex);
         if (rec) {
-          var tSet = findTopSet(ex.sets);
+          const tSet = ex.sets.find(s => s.tag === "T");
           if (tSet) {
             tSet.w = rec.recW;
             if (ex.useTopRamp) applyTopRamp(ex);
           } else {
-            for (var s = 0; s < ex.sets.length; s++) ex.sets[s].w = rec.recW;
+            ex.sets.forEach(s => { s.w = rec.recW; });
           }
           applied++;
         }
-      }
+      });
       renderExercises();
       updateSummary();
-      toast(applied ? applied + "개 종목 추천 적용됨" : "적용할 직전 기록이 없습니다");
+      toast(applied ? `${applied}개 종목 추천 적용됨` : "적용할 직전 기록이 없습니다");
     });
 
-    var addModal = document.getElementById("addModal");
-    document.getElementById("openAddModalBtn").addEventListener("click", function() {
+    const addModal = document.getElementById("addModal");
+    document.getElementById("openAddModalBtn").addEventListener("click", () => {
       document.getElementById("customName").value = "";
       addModal.classList.add("show");
     });
-    document.getElementById("closeAddModalBtn").addEventListener("click", function() {
-      addModal.classList.remove("show");
-    });
-    document.getElementById("confirmAddBtn").addEventListener("click", function() {
-      var name = document.getElementById("customName").value.trim();
-      if (!name) { toast("종목명을 입력하세요"); return; }
-      var pattern = document.getElementById("customPattern").value;
-      var rest = Number(document.getElementById("customRest").value) || 60;
-      var w = round5(Number(document.getElementById("customWeight").value) || 25);
-      var r = Number(document.getElementById("customReps").value) || 10;
+    document.getElementById("closeAddModalBtn").addEventListener("click", () => addModal.classList.remove("show"));
+    document.getElementById("confirmAddBtn").addEventListener("click", () => {
+      const name = document.getElementById("customName").value.trim();
+      if (!name) return toast("종목명을 입력하세요");
+      const pattern = document.getElementById("customPattern").value;
+      const rest = Number(document.getElementById("customRest").value) || 60;
+      const w = round5(Number(document.getElementById("customWeight").value) || 25);
+      const r = Number(document.getElementById("customReps").value) || 10;
 
       sessionExercises.push({
-        name: name,
-        pattern: pattern,
+        name,
+        pattern,
         useTopRamp: false,
         targetMin: Math.max(4, r - 2),
         targetMax: r + 2,
-        rest: rest,
+        rest,
         custom: true,
         sets: makeStraightSets(w, r, 3)
       });
       addModal.classList.remove("show");
       renderExercises();
       updateSummary();
-      toast("'" + name + "' 추가됨");
+      toast(`'${name}' 추가됨`);
     });
 
-    document.getElementById("saveWorkoutBtn").addEventListener("click", function() {
-      var exCopy = [];
-      for (var i = 0; i < sessionExercises.length; i++) {
-        var ex = sessionExercises[i];
-        var sCopy = [];
-        for (var j = 0; j < ex.sets.length; j++) {
-          sCopy.push({ tag: ex.sets[j].tag, w: ex.sets[j].w, r: ex.sets[j].r, done: ex.sets[j].done });
-        }
-        exCopy.push({
+    document.getElementById("saveWorkoutBtn").addEventListener("click", () => {
+      state.workouts.unshift({
+        id: "w-" + Date.now(),
+        date: todayStr(),
+        day: currentDay,
+        cycle: currentCycle,
+        exercises: sessionExercises.map(ex => ({
           name: ex.name,
           pattern: ex.pattern,
           useTopRamp: ex.useTopRamp,
           targetMin: ex.targetMin,
           targetMax: ex.targetMax,
           custom: !!ex.custom,
-          sets: sCopy
-        });
-      }
-      state.workouts.unshift({
-        id: "w-" + Date.now(),
-        date: todayStr(),
-        day: currentDay,
-        cycle: currentCycle,
-        exercises: exCopy
+          sets: ex.sets.map(s => ({ ...s }))
+        }))
       });
       saveState();
       renderExercises();
       renderHistory();
-      toast("Day " + currentDay + " (" + currentCycle + "사이클) 저장 완료!");
+      toast(`Day ${currentDay} (${currentCycle}사이클) 저장 완료!`);
     });
 
     function renderDiet() {
-      var t = todayStr();
-      var entry = state.diets[t] || { checks: {}, weight: "", fat: "", note: "" };
-      var doneCount = 0;
-      for (var i = 0; i < DIET_ITEMS.length; i++) {
-        if (entry.checks[DIET_ITEMS[i].id]) doneCount++;
-      }
-      document.getElementById("dietRateText").textContent = "오늘 완료율 " + Math.round((doneCount / DIET_ITEMS.length) * 100) + "%";
+      const t = todayStr();
+      const entry = state.diets[t] || { checks: {}, weight: "", fat: "", note: "" };
+      const doneCount = DIET_ITEMS.filter(d => entry.checks[d.id]).length;
+      document.getElementById("dietRateText").textContent = `오늘 완료율 ${Math.round((doneCount / DIET_ITEMS.length) * 100)}%`;
 
-      var wrap = document.getElementById("dietChecklist");
-      var html = "";
-      for (var j = 0; j < DIET_ITEMS.length; j++) {
-        var d = DIET_ITEMS[j];
-        var checked = !!entry.checks[d.id];
-        html +=
-          '<div class="diet-item">' +
-            '<div>' +
-              '<div class="diet-title">' + d.title + '</div>' +
-              '<div class="diet-sub">' + d.sub + '</div>' +
-            '</div>' +
-            '<button class="check-btn ' + (checked ? "done" : "") + '" style="width:62px;" data-diet="' + d.id + '">' +
-              (checked ? "✓" : "체크") +
-            '</button>' +
-          '</div>';
-      }
-      wrap.innerHTML = html;
+      const wrap = document.getElementById("dietChecklist");
+      wrap.innerHTML = DIET_ITEMS.map(d => `
+        <div class="diet-item">
+          <div>
+            <div class="diet-title">${d.title}</div>
+            <div class="diet-sub">${d.sub}</div>
+          </div>
+          <button class="check-btn ${entry.checks[d.id] ? "done" : ""}" style="width:62px;" data-diet="${d.id}">
+            ${entry.checks[d.id] ? "✓" : "체크"}
+          </button>
+        </div>
+      `).join("");
 
-      var dBtns = wrap.querySelectorAll("button[data-diet]");
-      for (var k = 0; k < dBtns.length; k++) {
-        dBtns[k].addEventListener("click", function() {
-          var id = this.getAttribute("data-diet");
+      wrap.querySelectorAll("button[data-diet]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.diet;
           if (!state.diets[t]) state.diets[t] = { checks: {}, weight: "", fat: "", note: "" };
           state.diets[t].checks[id] = !state.diets[t].checks[id];
           saveState();
           renderDiet();
         });
-      }
+      });
 
       document.getElementById("bodyWeight").value = entry.weight || "";
       document.getElementById("bodyFat").value = entry.fat || "";
       document.getElementById("bodyNote").value = entry.note || "";
     }
 
-    document.getElementById("saveDietBtn").addEventListener("click", function() {
-      var t = todayStr();
+    document.getElementById("saveDietBtn").addEventListener("click", () => {
+      const t = todayStr();
       if (!state.diets[t]) state.diets[t] = { checks: {} };
       state.diets[t].weight = document.getElementById("bodyWeight").value;
       state.diets[t].fat = document.getElementById("bodyFat").value;
@@ -1265,75 +1167,63 @@
     });
 
     function renderHistory() {
-      var wrap = document.getElementById("historyList");
+      const wrap = document.getElementById("historyList");
       if (!state.workouts.length) {
-        wrap.innerHTML = '<div class="card"><div class="ex-meta">아직 저장된 운동 기록이 없습니다.</div></div>';
+        wrap.innerHTML = `<div class="card"><div class="ex-meta">아직 저장된 운동 기록이 없습니다.</div></div>`;
         return;
       }
-      var html = "";
-      for (var idx = 0; idx < state.workouts.length; idx++) {
-        var w = state.workouts[idx];
-        var exArr = w.exercises || [];
-        var vol = 0;
-        var detail = "";
-        for (var i = 0; i < exArr.length; i++) {
-          var ex = exArr[i];
-          var sets = ex.sets || [];
-          var txtArr = [];
-          for (var j = 0; j < sets.length; j++) {
-            var s = sets[j];
-            if (s.done !== false) vol += (Number(s.w) || 0) * (Number(s.r) || 0);
-            txtArr.push((s.tag || "") + s.w + "×" + s.r);
-          }
-          detail += '<div>• <b>' + ex.name + '</b>: ' + txtArr.join(" / ") + '</div>';
-        }
-        html +=
-          '<div class="card">' +
-            '<div class="history-card-head">' +
-              '<div>' +
-                '<div class="ex-name">' + w.date + ' · Day ' + w.day + ' (' + (w.cycle || 1) + '사이클)</div>' +
-                '<div class="ex-meta">총 볼륨 ' + Math.round(vol).toLocaleString() + 'kg</div>' +
-              '</div>' +
-              '<button class="btn btn-sm btn-danger" data-del="' + idx + '">삭제</button>' +
-            '</div>' +
-            '<div class="history-detail">' + detail + '</div>' +
-          '</div>';
-      }
-      wrap.innerHTML = html;
+      wrap.innerHTML = state.workouts.map((w, idx) => {
+        const vol = (w.exercises || []).reduce((acc, ex) =>
+          acc + (ex.sets || []).filter(s => s.done !== false).reduce((a, s) => a + (Number(s.w) || 0) * (Number(s.r) || 0), 0), 0
+        );
+        const detail = (w.exercises || []).map(ex => {
+          const txt = (ex.sets || []).map(s => `${s.tag || ""}${s.w}×${s.r}`).join(" / ");
+          return `<div>• <b>${ex.name}</b>: ${txt}</div>`;
+        }).join("");
+        return `
+          <div class="card">
+            <div class="history-card-head">
+              <div>
+                <div class="ex-name">${w.date} · Day ${w.day} (${w.cycle || 1}사이클)</div>
+                <div class="ex-meta">총 볼륨 ${Math.round(vol).toLocaleString()}kg</div>
+              </div>
+              <button class="btn btn-sm btn-danger" data-del="${idx}">삭제</button>
+            </div>
+            <div class="history-detail">${detail}</div>
+          </div>
+        `;
+      }).join("");
 
-      var delBtns = wrap.querySelectorAll("button[data-del]");
-      for (var k = 0; k < delBtns.length; k++) {
-        delBtns[k].addEventListener("click", function() {
-          state.workouts.splice(Number(this.getAttribute("data-del")), 1);
+      wrap.querySelectorAll("button[data-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.workouts.splice(Number(btn.dataset.del), 1);
           saveState();
           renderHistory();
           renderExercises();
           toast("기록 삭제됨");
         });
-      }
+      });
     }
 
-    document.getElementById("exportBtn").addEventListener("click", function() {
-      var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
       a.href = url;
-      a.download = "lean-mass-backup-" + todayStr() + ".json";
+      a.download = `lean-mass-backup-${todayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       toast("JSON 백업 다운로드됨");
     });
 
-    document.getElementById("importBtn").addEventListener("click", function() {
-      document.getElementById("importFile").click();
-    });
-    document.getElementById("importFile").addEventListener("change", function(e) {
-      var file = e.target.files[0];
+    document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+    document.getElementById("importFile").addEventListener("change", e => {
+      const file = e.target.files[0];
       if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function() {
+      const reader = new FileReader();
+      reader.onload = () => {
         try {
-          var parsed = JSON.parse(reader.result);
+          const parsed = JSON.parse(reader.result);
           if (!Array.isArray(parsed.workouts)) throw new Error("invalid");
           state = { workouts: parsed.workouts, diets: parsed.diets || {}, swaps: parsed.swaps || [] };
           saveState();
@@ -1341,28 +1231,24 @@
           renderDiet();
           renderHistory();
           toast("백업 복원 완료!");
-        } catch (err) {
+        } catch {
           toast("올바른 JSON 백업 파일이 아닙니다");
         }
       };
       reader.readAsText(file);
     });
 
-    var navBtns = document.querySelectorAll(".nav-btn");
-    for (var n = 0; n < navBtns.length; n++) {
-      navBtns[n].addEventListener("click", function() {
-        var tab = this.getAttribute("data-tab");
-        for (var m = 0; m < navBtns.length; m++) {
-          if (navBtns[m] === this) navBtns[m].classList.add("active");
-          else navBtns[m].classList.remove("active");
-        }
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
         document.getElementById("tab-workout").classList.toggle("hidden", tab !== "workout");
         document.getElementById("tab-diet").classList.toggle("hidden", tab !== "diet");
         document.getElementById("tab-history").classList.toggle("hidden", tab !== "history");
         if (tab === "diet") renderDiet();
         if (tab === "history") renderHistory();
       });
-    }
+    });
 
     loadRoutine(1, 1);
     renderDiet();
