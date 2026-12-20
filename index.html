@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="린매스업" />
-  <title>상체 중심 주 4일 린매스업 트래커</title>
+  <title>린매스업 트래커 · 사이클 로테이션 탑세트</title>
   <style>
     :root {
       --bg: #0b0d11;
@@ -23,102 +23,46 @@
       --safe-bottom: env(safe-area-inset-bottom, 16px);
       --safe-top: env(safe-area-inset-top, 0px);
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
       margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden;
+      padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 96px);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       line-height: 1.45;
     }
-
-    body {
-      padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 96px);
-    }
-
-    /* 상단 헤더 */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       margin-bottom: 12px;
-      width: 100%;
     }
-    .title-wrap h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-    .title-wrap p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .icon-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    /* 공통 버튼 */
+    .title-wrap h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .icon-actions { display: flex; gap: 6px; }
     .btn {
       border: 1px solid var(--line);
       background: var(--card-2);
       color: var(--text);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 8px 11px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
     }
-    .btn:active {
-      transform: scale(0.98);
-      opacity: 0.9;
-    }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .btn-green {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-    }
-    .btn-blue {
-      background: rgba(59, 130, 246, 0.16);
-      border-color: rgba(59, 130, 246, 0.45);
-      color: #93c5fd;
-    }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-    }
-    .btn-sm {
-      padding: 6px 8px;
-      font-size: 11px;
-      border-radius: 8px;
-    }
+    .btn:active { transform: scale(0.98); opacity: 0.9; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-green { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .btn-danger { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+    .btn-sm { padding: 5px 8px; font-size: 11px; border-radius: 8px; }
 
-    /* Day 탭 */
     .day-tabs {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-bottom: 10px;
-      width: 100%;
     }
     .day-tab {
       background: var(--card);
@@ -128,141 +72,101 @@
       padding: 9px 4px;
       text-align: center;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      width: 100%;
     }
-    .day-tab span {
-      display: block;
-      font-size: 10px;
-      font-weight: 500;
-      margin-top: 2px;
-      opacity: 0.85;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .day-tab span { display: block; font-size: 10px; font-weight: 500; margin-top: 2px; opacity: 0.85; }
     .day-tab.active {
-      background: rgba(59, 130, 246, 0.2);
+      background: rgba(59, 130, 246, 0.18);
       border-color: var(--accent);
       color: #fff;
     }
 
-    /* 통합 사이클 토글 (Day 1~4 공통) */
-    .cycle-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+    .cycle-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 4px;
-      margin-bottom: 12px;
-      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
+    .cycle-tabs { display: flex; gap: 5px; }
     .cycle-btn {
-      background: transparent;
-      border: none;
+      border: 1px solid var(--line);
+      background: var(--card-2);
       color: var(--muted);
-      border-radius: 9px;
-      padding: 9px 6px;
-      font-size: 12px;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
     .cycle-btn.active {
-      background: rgba(59, 130, 246, 0.24);
-      color: #fff;
-      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.55);
+      background: rgba(168, 85, 247, 0.2);
+      border-color: var(--purple);
+      color: #e9d5ff;
+    }
+    .auto-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
     }
 
-    /* 상단 요약 통계 */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
-      width: 100%;
+      margin-bottom: 10px;
     }
     .stat-card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 10px 6px;
+      padding: 10px;
       text-align: center;
     }
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .stat-value {
-      font-size: 15px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-value { font-size: 16px; font-weight: 800; margin-top: 2px; }
 
-    /* 툴바 */
     .toolbar {
       display: flex;
       gap: 8px;
       margin-bottom: 12px;
-      width: 100%;
     }
-    .toolbar .btn {
-      flex: 1;
-      padding: 11px 8px;
-      font-size: 13px;
-    }
+    .toolbar .btn { flex: 1; padding: 10px 8px; }
 
-    /* 모든 카드 세로 정렬 강제 */
     .card {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 13px;
       margin-bottom: 11px;
-      width: 100%;
     }
-
     .ex-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      width: 100%;
     }
-    .ex-info {
-      min-width: 0;
-      flex: 1;
-    }
-    .ex-name {
-      font-size: 15px;
-      font-weight: 800;
-      word-break: keep-all;
-    }
-    .ex-meta {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .ex-head-actions {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      flex-shrink: 0;
-    }
+    .ex-name { font-size: 15px; font-weight: 700; }
+    .ex-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .ex-actions { display: flex; gap: 4px; flex-shrink: 0; }
 
     .badge-row {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
       align-items: center;
-      width: 100%;
     }
     .badge {
       font-size: 11px;
@@ -272,69 +176,38 @@
       background: var(--card-2);
       color: #d0d7e6;
       font-weight: 600;
-      white-space: nowrap;
     }
-    .badge.up {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-    }
-    .badge.hold {
-      background: rgba(59, 130, 246, 0.14);
-      border-color: rgba(59, 130, 246, 0.4);
-      color: #93c5fd;
-    }
-    .badge.down {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.4);
-      color: #fcd34d;
-    }
-    .badge.pattern {
-      background: rgba(168, 85, 247, 0.16);
-      border-color: rgba(168, 85, 247, 0.45);
-      color: #d8b4fe;
-    }
-    .badge.custom {
-      background: rgba(236, 72, 153, 0.16);
-      border-color: rgba(236, 72, 153, 0.45);
-      color: #f9a8d4;
-    }
-    .badge.spine {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-    }
-    .badge.equip {
-      background: rgba(59, 130, 246, 0.14);
-      border-color: rgba(59, 130, 246, 0.4);
-      color: #93c5fd;
-    }
+    .badge.up { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+    .badge.hold { background: rgba(59, 130, 246, 0.14); border-color: rgba(59, 130, 246, 0.4); color: #93c5fd; }
+    .badge.down { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fcd34d; }
+    .badge.custom { background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.45); color: #d8b4fe; }
 
-    /* 세트 입력 테이블 */
-    .set-table {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: 100%;
-    }
+    .set-table { display: flex; flex-direction: column; gap: 6px; }
     .set-row {
       display: grid;
-      grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr) 54px;
+      grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr) 54px;
       gap: 6px;
       align-items: center;
-      width: 100%;
     }
-    .set-num {
-      font-size: 12px;
+    .set-tag {
+      font-size: 11px;
       font-weight: 800;
-      color: var(--muted);
       text-align: center;
+      border-radius: 7px;
+      padding: 6px 0;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--muted);
     }
+    .set-tag.W { color: #cbd5e1; }
+    .set-tag.T { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
+    .set-tag.B { background: rgba(59, 130, 246, 0.16); border-color: rgba(59, 130, 246, 0.45); color: #93c5fd; }
+    .set-tag.S { color: #a7f3d0; }
+
     .input-wrap {
       position: relative;
       display: flex;
       align-items: center;
-      width: 100%;
       min-width: 0;
     }
     .input-wrap input {
@@ -344,21 +217,12 @@
       border: 1px solid var(--line);
       color: var(--text);
       border-radius: 9px;
-      padding: 8px 26px 8px 8px;
+      padding: 8px 26px 8px 7px;
       font-size: 14px;
       font-weight: 700;
       text-align: right;
-      -moz-appearance: textfield;
     }
-    .input-wrap input::-webkit-outer-spin-button,
-    .input-wrap input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    .input-wrap input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+    .input-wrap input:focus { outline: none; border-color: var(--accent); }
     .unit {
       position: absolute;
       right: 7px;
@@ -368,7 +232,6 @@
     }
     .check-btn {
       height: 36px;
-      width: 100%;
       border-radius: 9px;
       border: 1px solid var(--line);
       background: var(--card-2);
@@ -382,40 +245,22 @@
       border-color: var(--green);
       color: #04130d;
     }
-
     .set-actions {
       display: flex;
-      gap: 8px;
-      width: 100%;
-    }
-    .set-actions .btn {
-      flex: 1;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    /* 폼 & 식단 */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      width: 100%;
+      margin-top: 8px;
     }
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-    .form-field.full {
-      grid-column: 1 / -1;
-    }
-    .form-field label {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .form-field input,
-    .form-field select {
-      width: 100%;
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .form-field input, .form-field select {
       background: #0f131b;
       border: 1px solid var(--line);
       color: var(--text);
@@ -429,97 +274,26 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--line);
     }
-    .diet-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .diet-title {
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .diet-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .diet-item:last-child { border-bottom: none; }
+    .diet-title { font-size: 14px; font-weight: 700; }
+    .diet-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* 히스토리 */
     .history-card-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
-      width: 100%;
     }
     .history-detail {
       padding-top: 8px;
       border-top: 1px solid var(--line);
       font-size: 12px;
       color: #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .swap-log-item {
-      font-size: 12px;
-      color: #cbd5e1;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .swap-log-item:last-child {
-      border-bottom: none;
     }
 
-    /* 대체 종목 리스트 */
-    .alt-section-title {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--muted);
-      margin: 8px 0 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    .alt-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 55vh;
-      overflow-y: auto;
-      margin-top: 4px;
-    }
-    .alt-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 11px 12px;
-      text-align: left;
-      width: 100%;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .alt-item:active {
-      border-color: var(--accent);
-      background: rgba(59, 130, 246, 0.14);
-    }
-    .alt-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-    .alt-desc {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* 휴식 타이머 바 */
     .timer-bar {
       position: fixed;
       left: 14px;
@@ -535,11 +309,8 @@
       z-index: 40;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
-    .timer-bar.show {
-      display: flex;
-    }
+    .timer-bar.show { display: flex; }
 
-    /* 하단 내비게이션 */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -557,16 +328,13 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 7px 4px;
+      padding: 6px 4px;
       cursor: pointer;
     }
-    .nav-btn.active {
-      color: var(--accent);
-    }
+    .nav-btn.active { color: var(--accent); }
 
-    /* 바텀시트 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -577,9 +345,7 @@
       z-index: 100;
       padding: 12px;
     }
-    .modal-backdrop.show {
-      display: flex;
-    }
+    .modal-backdrop.show { display: flex; }
     .modal {
       width: 100%;
       max-width: 480px;
@@ -588,24 +354,31 @@
       border-radius: 18px;
       padding: 16px;
       padding-bottom: calc(var(--safe-bottom) + 16px);
+      max-height: 85vh;
+      overflow-y: auto;
     }
-    .modal h3 {
-      margin: 0 0 4px;
-      font-size: 16px;
+    .modal h3 { margin: 0 0 4px; font-size: 16px; }
+    .modal p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+    .swap-option {
+      width: 100%;
+      text-align: left;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      margin-bottom: 8px;
+      cursor: pointer;
     }
-    .modal p {
-      margin: 0 0 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .swap-tag { font-size: 10px; font-weight: 800; color: #93c5fd; }
 
-    /* 토스트 */
+    .hidden { display: none !important; }
     .toast {
       position: fixed;
       top: calc(var(--safe-top) + 12px);
       left: 50%;
       transform: translateX(-50%);
-      background: var(--green);
+      background: #10b981;
       color: #04130d;
       padding: 8px 14px;
       border-radius: 999px;
@@ -615,41 +388,39 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
-      white-space: nowrap;
     }
-    .toast.show {
-      opacity: 1;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div id="toast" class="toast">저장되었습니다</div>
 
-  <!-- 상단 헤더 -->
-  <header class="topbar">
+  <div class="topbar">
     <div class="title-wrap">
       <h1>린매스업 트래커</h1>
-      <p>상체 중심 주 4일 · 사이클/패턴 과부하</p>
+      <p>사이클 로테이션 · 탑세트 5kg 단위</p>
     </div>
     <div class="icon-actions">
-      <button type="button" class="btn btn-sm" id="exportBtn">백업</button>
-      <button type="button" class="btn btn-sm" id="importBtn">복원</button>
+      <button class="btn btn-sm" id="exportBtn">백업</button>
+      <button class="btn btn-sm" id="importBtn">복원</button>
       <input type="file" id="importFile" accept=".json" class="hidden" />
     </div>
-  </header>
+  </div>
 
   <!-- 운동 탭 -->
-  <main id="tab-workout">
+  <section id="tab-workout">
     <div class="day-tabs" id="dayTabs"></div>
 
-    <!-- Day 1~4 통합 사이클 토글 -->
-    <div id="cycleToggle" class="cycle-toggle">
-      <button type="button" class="cycle-btn active" data-cycle="1">1사이클 (기본)</button>
-      <button type="button" class="cycle-btn" data-cycle="2">2사이클+ (변화 루틴)</button>
+    <div class="cycle-bar">
+      <div class="cycle-tabs" id="cycleTabs">
+        <button class="cycle-btn active" data-cycle="1">1사이클</button>
+        <button class="cycle-btn" data-cycle="2">2사이클</button>
+        <button class="cycle-btn" data-cycle="3">3사이클</button>
+      </div>
+      <label class="auto-toggle">
+        <input type="checkbox" id="autoTopToggle" checked />
+        탑셋 자동 세팅
+      </label>
     </div>
 
     <div class="summary-grid">
@@ -668,24 +439,22 @@
     </div>
 
     <div class="toolbar">
-      <button type="button" class="btn btn-green" id="applyAllBtn">추천 일괄 적용</button>
-      <button type="button" class="btn" id="openAddModalBtn">+ 종목 추가</button>
+      <button class="btn btn-green" id="applyAllBtn">추천 일괄 적용</button>
+      <button class="btn" id="openAddModalBtn">+ 종목 추가</button>
     </div>
 
     <div id="exerciseList"></div>
 
-    <button type="button" class="btn btn-primary" id="saveWorkoutBtn" style="width:100%; padding:14px; font-size:15px; margin-top:4px;">
+    <button class="btn btn-primary" id="saveWorkoutBtn" style="width:100%; padding:14px; font-size:15px; margin-top:4px;">
       오늘 운동 저장하기
     </button>
-  </main>
+  </section>
 
-  <!-- 식단 · 체중 탭 -->
+  <!-- 식단/체중 탭 -->
   <section id="tab-diet" class="hidden">
     <div class="card">
-      <div>
-        <div class="ex-name">오늘 식단 체크</div>
-        <div class="ex-meta" id="dietRateText">오늘 완료율 0%</div>
-      </div>
+      <div class="ex-name">오늘 식단 체크</div>
+      <div class="ex-meta" id="dietRateText">오늘 완료율 0%</div>
       <div id="dietChecklist"></div>
     </div>
 
@@ -693,19 +462,19 @@
       <div class="ex-name">체중 · 체지방 기록</div>
       <div class="form-grid">
         <div class="form-field">
-          <label for="bodyWeight">체중 (kg)</label>
+          <label>체중 (kg)</label>
           <input type="number" step="0.1" id="bodyWeight" placeholder="92.5" />
         </div>
         <div class="form-field">
-          <label for="bodyFat">체지방률 (%)</label>
+          <label>체지방률 (%)</label>
           <input type="number" step="0.1" id="bodyFat" placeholder="20.5" />
         </div>
         <div class="form-field full">
-          <label for="bodyNote">메모 (컨디션, 수면 등)</label>
-          <input type="text" id="bodyNote" placeholder="컨디션 좋음, 상체 볼륨 추가" />
+          <label>메모 (컨디션, 걷기 유산소 등)</label>
+          <input type="text" id="bodyNote" placeholder="웨이트 45분 + 경사걷기 25분" />
         </div>
       </div>
-      <button type="button" class="btn btn-primary" id="saveDietBtn" style="width:100%; padding:12px;">
+      <button class="btn btn-primary" id="saveDietBtn" style="width:100%; margin-top:10px; padding:11px;">
         식단 · 체중 저장
       </button>
     </div>
@@ -713,22 +482,18 @@
 
   <!-- 히스토리 탭 -->
   <section id="tab-history" class="hidden">
-    <div class="card" id="swapHistoryCard">
-      <div class="ex-name">최근 종목 교체 이력</div>
-      <div id="swapHistoryList"></div>
-    </div>
     <div id="historyList"></div>
   </section>
 
-  <!-- 휴식 타이머 바 -->
+  <!-- 휴식 타이머 -->
   <div id="timerBar" class="timer-bar">
     <div>
       <div style="font-size:11px; color:#93c5fd; font-weight:700;">휴식 타이머</div>
-      <div id="timerText" style="font-size:18px; font-weight:800;">01:30</div>
+      <div id="timerText" style="font-size:18px; font-weight:800;">02:00</div>
     </div>
     <div style="display:flex; gap:6px;">
-      <button type="button" class="btn btn-sm" id="timerAdd30">+30초</button>
-      <button type="button" class="btn btn-sm btn-danger" id="timerStop">닫기</button>
+      <button class="btn btn-sm" id="timerAdd30">+30초</button>
+      <button class="btn btn-sm btn-danger" id="timerStop">닫기</button>
     </div>
   </div>
 
@@ -736,39 +501,38 @@
   <div id="addModal" class="modal-backdrop">
     <div class="modal">
       <h3>오늘 운동에 종목 추가</h3>
-      <p>컨디션이 좋을 때 원하는 종목을 수동으로 추가하세요. 저장 시 히스토리와 다음 추천에도 반영됩니다.</p>
+      <p>컨디션이 좋을 때 원하는 종목을 수동으로 추가합니다.</p>
       <div class="form-grid">
         <div class="form-field full">
-          <label for="customName">종목명</label>
+          <label>종목명</label>
           <input type="text" id="customName" placeholder="예: 딥스, 케이블 플라이, 해머컬" />
         </div>
         <div class="form-field">
-          <label for="customType">유형 (증량 단위)</label>
-          <select id="customType">
-            <option value="compound">복합 다관절 (+2.5kg)</option>
-            <option value="isolation" selected>고립/머신 (+1kg)</option>
+          <label>패턴 그룹</label>
+          <select id="customPattern">
+            <option value="press">프레스</option>
+            <option value="pull">당기기/로우</option>
+            <option value="squat">스쿼트/하체</option>
+            <option value="hinge">힌지/데드</option>
+            <option value="accessory" selected>보조/어깨/팔</option>
           </select>
         </div>
         <div class="form-field">
-          <label for="customRest">휴식 시간 (초)</label>
-          <input type="number" id="customRest" value="60" min="30" max="240" step="15" />
+          <label>휴식 시간 (초)</label>
+          <input type="number" id="customRest" value="60" step="15" />
         </div>
         <div class="form-field">
-          <label for="customSets">세트 수</label>
-          <input type="number" id="customSets" value="3" min="1" max="8" />
+          <label>탑셋/기준 중량 (kg)</label>
+          <input type="number" id="customWeight" value="25" step="5" />
         </div>
         <div class="form-field">
-          <label for="customTargetReps">목표 횟수 상단</label>
-          <input type="number" id="customTargetReps" value="12" min="3" max="30" />
-        </div>
-        <div class="form-field full">
-          <label for="customWeight">시작 중량 (kg, 맨몸이면 0)</label>
-          <input type="number" step="0.5" id="customWeight" value="20" />
+          <label>목표 횟수</label>
+          <input type="number" id="customReps" value="10" />
         </div>
       </div>
       <div style="display:flex; gap:8px; margin-top:12px;">
-        <button type="button" class="btn" id="closeAddModalBtn" style="flex:1;">취소</button>
-        <button type="button" class="btn btn-primary" id="confirmAddBtn" style="flex:1;">추가하기</button>
+        <button class="btn" id="closeAddModalBtn" style="flex:1;">취소</button>
+        <button class="btn btn-primary" id="confirmAddBtn" style="flex:1;">추가하기</button>
       </div>
     </div>
   </div>
@@ -776,548 +540,211 @@
   <!-- 대체 종목 교체 모달 -->
   <div id="swapModal" class="modal-backdrop">
     <div class="modal">
-      <h3>대체 종목 교체</h3>
-      <p id="swapModalSubtitle">허리 보호 또는 기구 대기 상황에 맞는 대체 종목을 선택하세요.</p>
-      <div id="swapAltList" class="alt-list"></div>
-      <button type="button" class="btn" id="closeSwapModalBtn" style="width:100%; margin-top:12px;">닫기</button>
+      <h3>대체 종목 선택</h3>
+      <p id="swapDesc">허리 부상이나 기구 대기 시 대체 종목을 선택하세요.</p>
+      <div id="swapOptions"></div>
+      <button class="btn" id="closeSwapModalBtn" style="width:100%; margin-top:6px;">닫기</button>
     </div>
   </div>
 
-  <!-- 하단 내비게이션 -->
+  <!-- 하단 내비 -->
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" data-tab="workout">오늘 운동</button>
-    <button type="button" class="nav-btn" data-tab="diet">식단 · 체중</button>
-    <button type="button" class="nav-btn" data-tab="history">히스토리</button>
+    <button class="nav-btn active" data-tab="workout">오늘 운동</button>
+    <button class="nav-btn" data-tab="diet">식단 · 체중</button>
+    <button class="nav-btn" data-tab="history">히스토리</button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "lean_mass_tracker_v2";
+    var STORAGE_KEY = "lean_mass_tracker_v2";
 
-    // 운동명 -> 패턴 매핑 (사이클 변화 및 교체 시 점진적 과부하 이어받기용)
-    const EXERCISE_PATTERN_MAP = {
-      "바벨 벤치프레스": "horizontal_press",
-      "체스트 프레스 머신": "horizontal_press",
-      "덤벨 벤치프레스": "horizontal_press",
-      "스미스 머신 벤치프레스": "horizontal_press",
-      "딥스 또는 체스트 프레스": "horizontal_press",
-      "케이블 체스트 플라이": "horizontal_press",
-      "펙덱 플라이 머신": "horizontal_press",
-      "덤벨 플라이": "horizontal_press",
-
-      "인클라인 덤벨프레스": "incline_press",
-      "인클라인 바벨/머신 프레스": "incline_press",
-      "인클라인 체스트 머신": "incline_press",
-      "인클라인 스미스 프레스": "incline_press",
-      "인클라인 머신 프레스": "incline_press",
-
-      "오버헤드 숄더프레스": "vertical_press",
-      "덤벨 숄더프레스": "vertical_press",
-      "시티드 덤벨 숄더프레스": "vertical_press",
-      "숄더프레스 머신": "vertical_press",
-
-      "사이드 레터럴 레이즈": "lateral_raise",
-      "케이블 레터럴 레이즈": "lateral_raise",
-      "머신 레터럴 레이즈": "lateral_raise",
-
-      "트라이셉스 푸쉬다운": "tricep",
-      "오버헤드 트라이셉스 익스텐션": "tricep",
-      "오버헤드 트라이셉스": "tricep",
-      "로프 푸쉬다운": "tricep",
-      "케이블 로프 푸쉬다운": "tricep",
-      "벤치 딥스": "tricep",
-      "덤벨 킥백": "tricep",
-
-      "랫풀다운": "vertical_pull",
-      "풀업/어시스트 풀업": "vertical_pull",
-      "어시스트 풀업": "vertical_pull",
-      "머신 풀다운 (원암/양팔)": "vertical_pull",
-      "패러럴그립 랫풀다운": "vertical_pull",
-      "스트레이트암 풀다운": "vertical_pull",
-      "덤벨 풀오버": "vertical_pull",
-      "머신 풀오버": "vertical_pull",
-
-      "바벨로우": "horizontal_pull",
-      "시티드 케이블 로우": "horizontal_pull",
-      "원암 덤벨 로우": "horizontal_pull",
-      "티바로우/체스트 서포트 로우": "horizontal_pull",
-      "체스트 서포티드 로우": "horizontal_pull",
-      "시티드 머신 로우": "horizontal_pull",
-      "티바 로우 (머신)": "horizontal_pull",
-      "싱글암 케이블 로우": "horizontal_pull",
-      "머신 로우 (원암)": "horizontal_pull",
-      "머신 로우": "horizontal_pull",
-
-      "데드리프트": "hinge",
-      "루마니안 데드리프트": "hinge",
-      "덤벨/바벨 RDL": "hinge",
-      "힙 쓰러스트 머신": "hinge",
-      "랙풀 (무릎 위)": "hinge",
-      "백 익스텐션 (둔근 집중)": "hinge",
-
-      "페이스풀": "rear_delt",
-      "리어 델트 플라이": "rear_delt",
-      "리어 델트 플라이 머신": "rear_delt",
-      "벤트오버 덤벨 레이즈": "rear_delt",
-
-      "바벨 컬": "bicep",
-      "인클라인 덤벨 컬": "bicep",
-      "덤벨 해머컬": "bicep",
-      "케이블 컬": "bicep",
-      "로프 푸쉬다운": "tricep",
-      "이지바 프리처 컬": "bicep",
-      "덤벨 얼터네이팅 컬": "bicep",
-      "이지바 컬": "bicep",
-      "케이블 로프 해머컬": "bicep",
-
-      "백스쿼트": "squat",
-      "프론트/핵스쿼트": "squat",
-      "핵스쿼트 머신": "squat",
-      "고블릿 스쿼트": "squat",
-      "불가리안 스플릿 스쿼트 또는 레그 프레스": "squat",
-      "스플릿 스쿼트 (머신/덤벨)": "squat",
-
-      "레그 프레스": "leg_press",
-      "레그 프레스 (좁은 스탠스)": "leg_press",
-
-      "레그 익스텐션": "leg_ext",
-      "시시 스쿼트 / 리버스 런지": "leg_ext",
-
-      "레그 컬": "leg_curl",
-      "시티드 레그 컬": "leg_curl",
-      "노르딕 햄스트링 / 볼 컬": "leg_curl",
-      "덤벨 레그 컬": "leg_curl"
-    };
-
-    function getPattern(name) {
-      return EXERCISE_PATTERN_MAP[name] || null;
-    }
-
-    // Day 1~4 통합 사이클 루틴 (1사이클 기본 / 2사이클+ 변화 루틴)
-    const DEFAULT_ROUTINES = {
-      1: {
-        label: "Day 1",
-        sub: "가슴·어깨·삼두",
-        cycles: {
-          1: [
-            { name: "바벨 벤치프레스", type: "compound", targetMin: 6, targetMax: 8, rest: 150, sets: [
-              { w: 80, r: 6 }, { w: 80, r: 6 }, { w: 80, r: 6 }, { w: 90, r: 3 }
-            ]},
-            { name: "인클라인 덤벨프레스", type: "compound", targetMin: 8, targetMax: 12, rest: 120, sets: [
-              { w: 22, r: 10 }, { w: 22, r: 10 }, { w: 22, r: 10 }
-            ]},
-            { name: "사이드 레터럴 레이즈", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 8, r: 15 }, { w: 8, r: 15 }, { w: 8, r: 15 }, { w: 8, r: 15 }
-            ]},
-            { name: "트라이셉스 푸쉬다운", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 25, r: 15 }, { w: 25, r: 15 }, { w: 25, r: 15 }
-            ]}
-          ],
-          2: [
-            { name: "인클라인 바벨/머신 프레스", type: "compound", targetMin: 6, targetMax: 10, rest: 120, sets: [
-              { w: 60, r: 8 }, { w: 60, r: 8 }, { w: 60, r: 8 }
-            ]},
-            { name: "딥스 또는 체스트 프레스", type: "compound", targetMin: 8, targetMax: 12, rest: 120, sets: [
-              { w: 50, r: 10 }, { w: 50, r: 10 }, { w: 50, r: 10 }
-            ]},
-            { name: "케이블 레터럴 레이즈", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 7.5, r: 15 }, { w: 7.5, r: 15 }, { w: 7.5, r: 15 }
-            ]},
-            { name: "오버헤드 트라이셉스 익스텐션", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 22.5, r: 12 }, { w: 22.5, r: 12 }, { w: 22.5, r: 12 }
-            ]}
-          ]
-        }
-      },
-      2: {
-        label: "Day 2",
-        sub: "등·후면·이두",
-        cycles: {
-          1: [
-            { name: "랫풀다운", type: "compound", targetMin: 8, targetMax: 12, rest: 90, sets: [
-              { w: 55, r: 10 }, { w: 55, r: 10 }, { w: 55, r: 10 }
-            ]},
-            { name: "바벨로우", type: "compound", targetMin: 8, targetMax: 12, rest: 120, sets: [
-              { w: 60, r: 10 }, { w: 60, r: 10 }, { w: 60, r: 10 }
-            ]},
-            { name: "시티드 케이블 로우", type: "compound", targetMin: 10, targetMax: 12, rest: 90, sets: [
-              { w: 50, r: 10 }, { w: 50, r: 10 }, { w: 50, r: 10 }
-            ]},
-            { name: "원암 덤벨 로우", type: "compound", targetMin: 10, targetMax: 12, rest: 90, sets: [
-              { w: 20, r: 12 }, { w: 20, r: 12 }, { w: 20, r: 12 }
-            ]},
-            { name: "페이스풀", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 20, r: 15 }, { w: 20, r: 15 }, { w: 20, r: 15 }
-            ]},
-            { name: "바벨 컬", type: "isolation", targetMin: 10, targetMax: 12, rest: 60, sets: [
-              { w: 25, r: 10 }, { w: 25, r: 10 }, { w: 25, r: 10 }
-            ]}
-          ],
-          2: [
-            { name: "데드리프트", type: "compound", targetMin: 5, targetMax: 6, rest: 150, sets: [
-              { w: 120, r: 5 }, { w: 120, r: 5 }, { w: 120, r: 5 }
-            ]},
-            { name: "풀업/어시스트 풀업", type: "compound", targetMin: 6, targetMax: 10, rest: 120, sets: [
-              { w: 0, r: 8 }, { w: 0, r: 8 }, { w: 0, r: 8 }
-            ]},
-            { name: "티바로우/체스트 서포트 로우", type: "compound", targetMin: 8, targetMax: 12, rest: 90, sets: [
-              { w: 40, r: 10 }, { w: 40, r: 10 }, { w: 40, r: 10 }
-            ]},
-            { name: "스트레이트암 풀다운", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 25, r: 15 }, { w: 25, r: 15 }, { w: 25, r: 15 }
-            ]},
-            { name: "페이스풀", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 20, r: 15 }, { w: 20, r: 15 }, { w: 20, r: 15 }
-            ]},
-            { name: "인클라인 덤벨 컬", type: "isolation", targetMin: 10, targetMax: 12, rest: 60, sets: [
-              { w: 10, r: 12 }, { w: 10, r: 12 }, { w: 10, r: 12 }
-            ]}
-          ]
-        }
-      },
-      3: {
-        label: "Day 3",
-        sub: "하체 강화",
-        cycles: {
-          1: [
-            { name: "백스쿼트", type: "compound", targetMin: 6, targetMax: 8, rest: 150, sets: [
-              { w: 80, r: 6 }, { w: 80, r: 6 }, { w: 80, r: 6 }
-            ]},
-            { name: "루마니안 데드리프트", type: "compound", targetMin: 8, targetMax: 10, rest: 120, sets: [
-              { w: 80, r: 8 }, { w: 80, r: 8 }, { w: 80, r: 8 }
-            ]},
-            { name: "레그 프레스", type: "compound", targetMin: 10, targetMax: 12, rest: 120, sets: [
-              { w: 140, r: 10 }, { w: 140, r: 10 }, { w: 140, r: 10 }
-            ]},
-            { name: "레그 익스텐션", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 45, r: 12 }, { w: 45, r: 12 }, { w: 45, r: 12 }
-            ]},
-            { name: "레그 컬", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 35, r: 12 }, { w: 35, r: 12 }, { w: 35, r: 12 }
-            ]}
-          ],
-          2: [
-            { name: "프론트/핵스쿼트", type: "compound", targetMin: 6, targetMax: 10, rest: 150, sets: [
-              { w: 70, r: 8 }, { w: 70, r: 8 }, { w: 70, r: 8 }
-            ]},
-            { name: "덤벨/바벨 RDL", type: "compound", targetMin: 8, targetMax: 12, rest: 120, sets: [
-              { w: 70, r: 10 }, { w: 70, r: 10 }, { w: 70, r: 10 }
-            ]},
-            { name: "불가리안 스플릿 스쿼트 또는 레그 프레스", type: "compound", targetMin: 8, targetMax: 12, rest: 120, sets: [
-              { w: 130, r: 10 }, { w: 130, r: 10 }, { w: 130, r: 10 }
-            ]},
-            { name: "레그 익스텐션", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 45, r: 12 }, { w: 45, r: 12 }, { w: 45, r: 12 }
-            ]},
-            { name: "시티드 레그 컬", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 37.5, r: 12 }, { w: 37.5, r: 12 }, { w: 37.5, r: 12 }
-            ]}
-          ]
-        }
-      },
-      4: {
-        label: "Day 4",
-        sub: "상체·어깨·팔",
-        cycles: {
-          1: [
-            { name: "오버헤드 숄더프레스", type: "compound", targetMin: 6, targetMax: 10, rest: 120, sets: [
-              { w: 40, r: 8 }, { w: 40, r: 8 }, { w: 40, r: 8 }
-            ]},
-            { name: "케이블 체스트 플라이", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 15, r: 12 }, { w: 15, r: 12 }, { w: 15, r: 12 }
-            ]},
-            { name: "사이드 레터럴 레이즈", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 8, r: 15 }, { w: 8, r: 15 }, { w: 8, r: 15 }, { w: 8, r: 15 }
-            ]},
-            { name: "덤벨 해머컬", type: "isolation", targetMin: 10, targetMax: 12, rest: 60, sets: [
-              { w: 12, r: 12 }, { w: 12, r: 12 }, { w: 12, r: 12 }
-            ]},
-            { name: "오버헤드 트라이셉스", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 20, r: 12 }, { w: 20, r: 12 }, { w: 20, r: 12 }
-            ]}
-          ],
-          2: [
-            { name: "덤벨 숄더프레스", type: "compound", targetMin: 8, targetMax: 12, rest: 120, sets: [
-              { w: 20, r: 10 }, { w: 20, r: 10 }, { w: 20, r: 10 }
-            ]},
-            { name: "인클라인 머신 프레스", type: "compound", targetMin: 8, targetMax: 12, rest: 120, sets: [
-              { w: 55, r: 10 }, { w: 55, r: 10 }, { w: 55, r: 10 }
-            ]},
-            { name: "리어 델트 플라이", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 25, r: 15 }, { w: 25, r: 15 }, { w: 25, r: 15 }
-            ]},
-            { name: "케이블 컬", type: "isolation", targetMin: 10, targetMax: 12, rest: 60, sets: [
-              { w: 20, r: 12 }, { w: 20, r: 12 }, { w: 20, r: 12 }
-            ]},
-            { name: "로프 푸쉬다운", type: "isolation", targetMin: 12, targetMax: 15, rest: 60, sets: [
-              { w: 22.5, r: 15 }, { w: 22.5, r: 15 }, { w: 22.5, r: 15 }
-            ]}
-          ]
-        }
-      }
-    };
-
-    // 상황별 대체 종목 맵 (spine: 허리 보호, equip: 기구 대기·머신 대체)
-    const ALTERNATIVES_MAP = {
-      "바벨 벤치프레스": [
-        { name: "체스트 프레스 머신", tag: "spine", desc: "등받이 지지·허리 부담 적음", type: "compound", min: 8, max: 12, w: 60, r: 10 },
-        { name: "덤벨 벤치프레스", tag: "equip", desc: "바벨 벤치 대기 시 대체", type: "compound", min: 8, max: 12, w: 24, r: 10 },
-        { name: "스미스 머신 벤치프레스", tag: "equip", desc: "안정적 궤적·고립 집중", type: "compound", min: 6, max: 10, w: 70, r: 8 }
+    var ALTERNATIVES = {
+      press: [
+        { name: "머신 체스트 프레스", pattern: "press", tag: "기구 대기/어깨 보호", topW: 85, reps: 8, rest: 120 },
+        { name: "덤벨 플랫 프레스", pattern: "press", tag: "가동범위/관절 보호", topW: 30, reps: 8, rest: 120 }
       ],
-      "인클라인 덤벨프레스": [
-        { name: "인클라인 체스트 머신", tag: "spine", desc: "안정적인 상부 가슴 자극", type: "compound", min: 8, max: 12, w: 50, r: 10 },
-        { name: "인클라인 스미스 프레스", tag: "equip", desc: "덤벨 대기 시 추천", type: "compound", min: 8, max: 12, w: 50, r: 10 }
+      pull: [
+        { name: "머신 로우", pattern: "pull", tag: "허리 보호/기구 대체", topW: 70, reps: 10, rest: 90 },
+        { name: "원암 덤벨 로우", pattern: "pull", tag: "비대칭 보완", topW: 30, reps: 10, rest: 90 }
       ],
-      "인클라인 바벨/머신 프레스": [
-        { name: "인클라인 덤벨프레스", tag: "equip", desc: "머신 대기 시 대체", type: "compound", min: 8, max: 12, w: 22, r: 10 },
-        { name: "체스트 프레스 머신", tag: "spine", desc: "허리 보호·안정적 프레스", type: "compound", min: 8, max: 12, w: 55, r: 10 }
+      squat: [
+        { name: "레그 프레스", pattern: "squat", tag: "허리 보호/무난한 강도", topW: 150, reps: 10, rest: 120 },
+        { name: "핵스쿼트 머신", pattern: "squat", tag: "척추 중립 유지", topW: 100, reps: 8, rest: 120 }
       ],
-      "딥스 또는 체스트 프레스": [
-        { name: "체스트 프레스 머신", tag: "spine", desc: "어깨·허리 부담 최소화", type: "compound", min: 8, max: 12, w: 60, r: 10 },
-        { name: "케이블 체스트 플라이", tag: "equip", desc: "기구 대기 시 대체", type: "isolation", min: 12, max: 15, w: 17.5, r: 12 }
+      hinge: [
+        { name: "케이블 풀스루", pattern: "hinge", tag: "허리 부상 대체", topW: 40, reps: 12, rest: 90 },
+        { name: "시티드 레그 컬", pattern: "hinge", tag: "후면 자극 유지", topW: 45, reps: 12, rest: 90 }
       ],
-      "데드리프트": [
-        { name: "체스트 서포티드 로우", tag: "spine", desc: "허리 부담 최소화·등 두께 집중", type: "compound", min: 8, max: 12, w: 45, r: 10 },
-        { name: "힙 쓰러스트 머신", tag: "spine", desc: "요추 보호하며 후면 사슬 강화", type: "compound", min: 8, max: 12, w: 80, r: 10 },
-        { name: "랙풀 (무릎 위)", tag: "equip", desc: "바닥 데드 대기·가동범위 축소", type: "compound", min: 5, max: 8, w: 120, r: 6 }
-      ],
-      "랫풀다운": [
-        { name: "어시스트 풀업", tag: "equip", desc: "케이블 사용 중일 때 대체", type: "compound", min: 8, max: 12, w: 0, r: 8 },
-        { name: "머신 풀다운 (원암/양팔)", tag: "spine", desc: "등받이 지지·허리 반동 억제", type: "compound", min: 8, max: 12, w: 50, r: 10 }
-      ],
-      "바벨로우": [
-        { name: "체스트 서포티드 로우", tag: "spine", desc: "가슴 패드 지지로 허리 부담 제거", type: "compound", min: 8, max: 12, w: 45, r: 10 },
-        { name: "시티드 머신 로우", tag: "spine", desc: "요추 보호·등 두께 집중", type: "compound", min: 8, max: 12, w: 55, r: 10 },
-        { name: "티바 로우 (머신)", tag: "equip", desc: "바벨 대기 시 대체", type: "compound", min: 8, max: 12, w: 40, r: 10 }
-      ],
-      "시티드 케이블 로우": [
-        { name: "체스트 서포티드 로우", tag: "spine", desc: "가슴 패드 지지로 허리 보호", type: "compound", min: 8, max: 12, w: 45, r: 10 },
-        { name: "머신 로우", tag: "equip", desc: "케이블 사용 중일 때 대체", type: "compound", min: 10, max: 12, w: 50, r: 10 }
-      ],
-      "원암 덤벨 로우": [
-        { name: "싱글암 케이블 로우", tag: "equip", desc: "지속 장력·덤벨 대기 대체", type: "compound", min: 10, max: 12, w: 20, r: 12 },
-        { name: "머신 로우 (원암)", tag: "spine", desc: "상체 고정으로 허리 보호", type: "compound", min: 10, max: 12, w: 30, r: 12 }
-      ],
-      "풀업/어시스트 풀업": [
-        { name: "랫풀다운", tag: "equip", desc: "풀업 바 대기·중량 조절 용이", type: "compound", min: 8, max: 12, w: 55, r: 10 },
-        { name: "패러럴그립 랫풀다운", tag: "spine", desc: "어깨·허리 부담 완화", type: "compound", min: 8, max: 12, w: 55, r: 10 }
-      ],
-      "티바로우/체스트 서포트 로우": [
-        { name: "시티드 케이블 로우", tag: "spine", desc: "기구 대기 시 안정적 대체", type: "compound", min: 10, max: 12, w: 50, r: 10 },
-        { name: "원암 덤벨 로우", tag: "equip", desc: "편측 등 두께 강화", type: "compound", min: 10, max: 12, w: 20, r: 12 }
-      ],
-      "스트레이트암 풀다운": [
-        { name: "덤벨 풀오버", tag: "equip", desc: "케이블 대기 시 광배 이완 강화", type: "isolation", min: 12, max: 15, w: 16, r: 12 },
-        { name: "머신 풀오버", tag: "spine", desc: "안정적 궤적·허리 부담 없음", type: "isolation", min: 12, max: 15, w: 40, r: 15 }
-      ],
-      "백스쿼트": [
-        { name: "레그 프레스", tag: "spine", desc: "허리 압박 최소화·대퇴사두 집중", type: "compound", min: 8, max: 12, w: 140, r: 10 },
-        { name: "핵스쿼트 머신", tag: "spine", desc: "등받이 지지·안정적인 고중량", type: "compound", min: 8, max: 12, w: 80, r: 10 },
-        { name: "고블릿 스쿼트", tag: "equip", desc: "랙 대기 시 덤벨로 대체", type: "compound", min: 10, max: 12, w: 24, r: 12 }
-      ],
-      "프론트/핵스쿼트": [
-        { name: "레그 프레스", tag: "spine", desc: "척추 부하 완화·전면 자극", type: "compound", min: 10, max: 12, w: 140, r: 10 },
-        { name: "백스쿼트", tag: "equip", desc: "머신 대기 시 대체", type: "compound", min: 6, max: 8, w: 80, r: 6 }
-      ],
-      "루마니안 데드리프트": [
-        { name: "시티드 레그 컬", tag: "spine", desc: "허리 부담 없이 햄스트링 집중", type: "isolation", min: 12, max: 15, w: 40, r: 12 },
-        { name: "백 익스텐션 (둔근 집중)", tag: "spine", desc: "저부하 후면 사슬 자극", type: "isolation", min: 12, max: 15, w: 10, r: 15 }
-      ],
-      "덤벨/바벨 RDL": [
-        { name: "레그 컬", tag: "spine", desc: "허리 부담 없이 후면 고립", type: "isolation", min: 12, max: 15, w: 35, r: 12 },
-        { name: "루마니안 데드리프트", tag: "equip", desc: "기구 대기 시 대체", type: "compound", min: 8, max: 10, w: 80, r: 8 }
-      ],
-      "레그 프레스": [
-        { name: "핵스쿼트 머신", tag: "equip", desc: "레그 프레스 대기 시 대체", type: "compound", min: 8, max: 12, w: 80, r: 10 },
-        { name: "스플릿 스쿼트 (머신/덤벨)", tag: "spine", desc: "척추 부하 적고 밸런스 강화", type: "compound", min: 10, max: 12, w: 14, r: 10 }
-      ],
-      "불가리안 스플릿 스쿼트 또는 레그 프레스": [
-        { name: "레그 프레스", tag: "spine", desc: "균형 부담 없이 안정적 고중량", type: "compound", min: 10, max: 12, w: 140, r: 10 },
-        { name: "고블릿 스쿼트", tag: "equip", desc: "기구 대기 시 대체", type: "compound", min: 10, max: 12, w: 24, r: 12 }
-      ],
-      "레그 익스텐션": [
-        { name: "시시 스쿼트 / 리버스 런지", tag: "equip", desc: "머신 대기 시 대퇴사두 자극", type: "isolation", min: 12, max: 15, w: 0, r: 12 },
-        { name: "레그 프레스 (좁은 스탠스)", tag: "spine", desc: "무릎 각도 조절해 전면 집중", type: "compound", min: 10, max: 12, w: 100, r: 12 }
-      ],
-      "레그 컬": [
-        { name: "노르딕 햄스트링 / 볼 컬", tag: "equip", desc: "머신 대기 시 햄스트링 대체", type: "isolation", min: 10, max: 15, w: 0, r: 12 },
-        { name: "덤벨 레그 컬", tag: "spine", desc: "허리 부담 없이 후면 고립", type: "isolation", min: 12, max: 15, w: 12, r: 12 }
-      ],
-      "시티드 레그 컬": [
-        { name: "레그 컬", tag: "equip", desc: "머신 대기 시 대체", type: "isolation", min: 12, max: 15, w: 35, r: 12 },
-        { name: "덤벨 레그 컬", tag: "spine", desc: "허리 부담 완화", type: "isolation", min: 12, max: 15, w: 12, r: 12 }
-      ],
-      "오버헤드 숄더프레스": [
-        { name: "시티드 덤벨 숄더프레스", tag: "spine", desc: "등받이 지지로 허리 꺾임 방지", type: "compound", min: 8, max: 12, w: 16, r: 10 },
-        { name: "숄더프레스 머신", tag: "spine", desc: "가장 안전한 어깨 프레스", type: "compound", min: 8, max: 12, w: 35, r: 10 }
-      ],
-      "덤벨 숄더프레스": [
-        { name: "숄더프레스 머신", tag: "spine", desc: "허리·어깨 안정성 극대화", type: "compound", min: 8, max: 12, w: 35, r: 10 },
-        { name: "오버헤드 숄더프레스", tag: "equip", desc: "덤벨 대기 시 바벨 대체", type: "compound", min: 6, max: 10, w: 40, r: 8 }
-      ],
-      "인클라인 머신 프레스": [
-        { name: "인클라인 덤벨프레스", tag: "equip", desc: "머신 대기 시 대체", type: "compound", min: 8, max: 12, w: 22, r: 10 },
-        { name: "체스트 프레스 머신", tag: "spine", desc: "등받이 지지 프레스", type: "compound", min: 8, max: 12, w: 55, r: 10 }
-      ],
-      "페이스풀": [
-        { name: "리어 델트 플라이 머신", tag: "spine", desc: "상체 고정·후면 어깨 고립", type: "isolation", min: 12, max: 15, w: 25, r: 15 },
-        { name: "벤트오버 덤벨 레이즈", tag: "equip", desc: "케이블 대기 시 대체", type: "isolation", min: 12, max: 15, w: 6, r: 15 }
-      ],
-      "리어 델트 플라이": [
-        { name: "페이스풀", tag: "equip", desc: "케이블로 후면 삼각근 자극", type: "isolation", min: 12, max: 15, w: 20, r: 15 },
-        { name: "벤트오버 덤벨 레이즈", tag: "spine", desc: "가벼운 중량으로 고립", type: "isolation", min: 12, max: 15, w: 6, r: 15 }
-      ],
-      "바벨 컬": [
-        { name: "이지바 프리처 컬", tag: "spine", desc: "팔꿈치 고정·반동 제거", type: "isolation", min: 10, max: 12, w: 20, r: 12 },
-        { name: "덤벨 얼터네이팅 컬", tag: "equip", desc: "바벨 대기 시 대체", type: "isolation", min: 10, max: 12, w: 12, r: 12 }
-      ],
-      "인클라인 덤벨 컬": [
-        { name: "케이블 컬", tag: "spine", desc: "반동 억제·지속 장력", type: "isolation", min: 10, max: 12, w: 20, r: 12 },
-        { name: "이지바 컬", tag: "equip", desc: "손목 부담 완화", type: "isolation", min: 10, max: 12, w: 22.5, r: 10 }
-      ],
-      "케이블 컬": [
-        { name: "바벨 컬", tag: "equip", desc: "케이블 대기 시 대체", type: "isolation", min: 10, max: 12, w: 25, r: 10 },
-        { name: "덤벨 해머컬", tag: "spine", desc: "손목 중립·안정적 자극", type: "isolation", min: 10, max: 12, w: 12, r: 12 }
-      ],
-      "케이블 체스트 플라이": [
-        { name: "펙덱 플라이 머신", tag: "spine", desc: "가슴 고립·안정적인 궤적", type: "isolation", min: 12, max: 15, w: 40, r: 12 },
-        { name: "덤벨 플라이", tag: "equip", desc: "케이블 대기 시 대체", type: "isolation", min: 12, max: 15, w: 12, r: 12 }
-      ],
-      "사이드 레터럴 레이즈": [
-        { name: "머신 레터럴 레이즈", tag: "spine", desc: "반동 없이 측면 삼각근 집중", type: "isolation", min: 12, max: 15, w: 25, r: 15 },
-        { name: "케이블 레터럴 레이즈", tag: "equip", desc: "덤벨 대기 시 지속 장력", type: "isolation", min: 12, max: 15, w: 5, r: 15 }
-      ],
-      "케이블 레터럴 레이즈": [
-        { name: "사이드 레터럴 레이즈", tag: "equip", desc: "케이블 대기 시 덤벨 대체", type: "isolation", min: 12, max: 15, w: 8, r: 15 },
-        { name: "머신 레터럴 레이즈", tag: "spine", desc: "허리·어깨 반동 제거", type: "isolation", min: 12, max: 15, w: 25, r: 15 }
-      ],
-      "트라이셉스 푸쉬다운": [
-        { name: "로프 푸쉬다운", tag: "equip", desc: "바 대신 로프로 수축 극대화", type: "isolation", min: 12, max: 15, w: 22.5, r: 15 },
-        { name: "벤치 딥스", tag: "spine", desc: "케이블 대기 시 맨몸 대체", type: "isolation", min: 12, max: 15, w: 0, r: 12 }
-      ],
-      "오버헤드 트라이셉스 익스텐션": [
-        { name: "트라이셉스 푸쉬다운", tag: "spine", desc: "팔꿈치·허리 부담 적음", type: "isolation", min: 12, max: 15, w: 25, r: 15 },
-        { name: "덤벨 킥백", tag: "equip", desc: "케이블 대기 시 대체", type: "isolation", min: 12, max: 15, w: 8, r: 12 }
-      ],
-      "로프 푸쉬다운": [
-        { name: "트라이셉스 푸쉬다운", tag: "equip", desc: "로프 대기 시 바 대체", type: "isolation", min: 12, max: 15, w: 25, r: 15 },
-        { name: "오버헤드 트라이셉스", tag: "spine", desc: "장두 자극 대체", type: "isolation", min: 12, max: 15, w: 20, r: 12 }
-      ],
-      "덤벨 해머컬": [
-        { name: "케이블 로프 해머컬", tag: "equip", desc: "지속 장력·상완근 강화", type: "isolation", min: 10, max: 12, w: 20, r: 12 }
-      ],
-      "오버헤드 트라이셉스": [
-        { name: "트라이셉스 푸쉬다운", tag: "spine", desc: "팔꿈치·허리 부담 적음", type: "isolation", min: 12, max: 15, w: 25, r: 15 },
-        { name: "덤벨 킥백", tag: "equip", desc: "케이블 대기 시 대체", type: "isolation", min: 12, max: 15, w: 8, r: 12 }
+      accessory: [
+        { name: "케이블 레터럴 레이즈", pattern: "accessory", tag: "일정 장력", topW: 10, reps: 15, rest: 60 },
+        { name: "페이스풀", pattern: "accessory", tag: "어깨 후면·자세", topW: 25, reps: 15, rest: 60 }
       ]
     };
 
-    const GENERIC_ALTERNATIVES = [
-      { name: "머신 체스트/로우 대체", tag: "spine", desc: "허리 부담 줄이는 머신 버전", type: "compound", min: 8, max: 12, w: 40, r: 10 },
-      { name: "케이블 변형 종목", tag: "equip", desc: "지속 장력·기구 대기 시 대체", type: "isolation", min: 12, max: 15, w: 20, r: 12 }
+    function makeTopSets(topW, topR, backW, backR, backCount, warm1W, warm2W) {
+      if (typeof backCount === "undefined") backCount = 2;
+      if (typeof warm1W === "undefined") warm1W = 0;
+      if (typeof warm2W === "undefined") warm2W = 0;
+      var sets = [];
+      if (warm1W > 0) sets.push({ tag: "W", w: warm1W, r: 8, done: false });
+      if (warm2W > 0) sets.push({ tag: "W", w: warm2W, r: 4, done: false });
+      sets.push({ tag: "T", w: topW, r: topR, done: false });
+      for (var i = 0; i < backCount; i++) {
+        sets.push({ tag: "B", w: backW, r: backR, done: false });
+      }
+      return sets;
+    }
+
+    function makeStraightSets(w, r, count) {
+      var sets = [];
+      for (var i = 0; i < count; i++) {
+        sets.push({ tag: "S", w: w, r: r, done: false });
+      }
+      return sets;
+    }
+
+    // 3사이클 × 4일 분할 루틴 (가슴 벤치 90kg / 인클라인 덤벨 22kg 기준 복원 + 메인 종목 로테이션)
+    var CYCLE_ROUTINES = {
+      1: {
+        1: { label: "Day 1", sub: "가슴·측면·삼두", exercises: [
+          { name: "바벨 벤치프레스", pattern: "press", useTopRamp: true, targetMin: 5, targetMax: 6, rest: 150, sets: makeTopSets(90, 5, 75, 8, 2, 50, 70) },
+          { name: "인클라인 덤벨프레스", pattern: "press", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeTopSets(22, 9, 20, 12, 1, 15, 0) },
+          { name: "사이드 레터럴 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(10, 15, 4) },
+          { name: "트라이셉스 푸쉬다운", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(25, 14, 3) }
+        ]},
+        2: { label: "Day 2", sub: "등(데드)·후면·이두", exercises: [
+          { name: "컨벤셔널 데드리프트", pattern: "hinge", useTopRamp: true, targetMin: 4, targetMax: 5, rest: 150, sets: makeTopSets(125, 5, 105, 6, 1, 60, 95) },
+          { name: "랫풀다운", pattern: "pull", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 90, sets: makeTopSets(60, 9, 50, 12, 2, 40, 0) },
+          { name: "시티드 케이블 로우", pattern: "pull", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 90, sets: makeStraightSets(50, 11, 3) },
+          { name: "페이스풀", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 15, 3) },
+          { name: "바벨 컬", pattern: "accessory", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 60, sets: makeStraightSets(25, 11, 2) }
+        ]},
+        3: { label: "Day 3", sub: "하체(스쿼트)·코어", exercises: [
+          { name: "백스쿼트", pattern: "squat", useTopRamp: true, targetMin: 5, targetMax: 6, rest: 150, sets: makeTopSets(85, 6, 75, 8, 2, 50, 70) },
+          { name: "레그 프레스", pattern: "squat", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeTopSets(140, 10, 120, 12, 2, 100, 0) },
+          { name: "라잉 레그 컬", pattern: "hinge", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 75, sets: makeStraightSets(35, 14, 3) },
+          { name: "레그 익스텐션", pattern: "squat", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(45, 14, 2) }
+        ]},
+        4: { label: "Day 4", sub: "어깨집중·밸런스·팔", exercises: [
+          { name: "덤벨 숄더프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeTopSets(30, 7, 25, 11, 2, 15, 20) },
+          { name: "케이블 레터럴 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(10, 15, 4) },
+          { name: "케이블 체스트 플라이", pattern: "press", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(15, 14, 3) },
+          { name: "덤벨 해머컬", pattern: "accessory", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 60, sets: makeStraightSets(15, 11, 3) },
+          { name: "오버헤드 트라이셉스", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 14, 3) }
+        ]}
+      },
+      2: {
+        1: { label: "Day 1", sub: "가슴(인클라인)·팔", exercises: [
+          { name: "인클라인 바벨 프레스", pattern: "press", useTopRamp: true, targetMin: 5, targetMax: 7, rest: 150, sets: makeTopSets(75, 6, 65, 8, 2, 45, 60) },
+          { name: "딥스 (가슴 집중)", pattern: "press", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeTopSets(10, 9, 0, 12, 2, 0, 0) },
+          { name: "머신 레터럴 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(35, 14, 4) },
+          { name: "오버헤드 트라이셉스", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 14, 3) }
+        ]},
+        2: { label: "Day 2", sub: "등(바벨로우)·이두", exercises: [
+          { name: "바벨 로우", pattern: "pull", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeTopSets(75, 7, 65, 9, 2, 45, 60) },
+          { name: "풀업 / 어시스트 풀업", pattern: "pull", useTopRamp: false, targetMin: 8, targetMax: 10, rest: 90, sets: makeStraightSets(0, 9, 3) },
+          { name: "원암 덤벨 로우", pattern: "pull", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 90, sets: makeStraightSets(30, 11, 3) },
+          { name: "리어 델트 플라이", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(35, 14, 3) },
+          { name: "덤벨 컬", pattern: "accessory", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 60, sets: makeStraightSets(15, 11, 2) }
+        ]},
+        3: { label: "Day 3", sub: "하체(RDL·프론트)", exercises: [
+          { name: "루마니안 데드리프트", pattern: "hinge", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 150, sets: makeTopSets(90, 7, 80, 9, 2, 55, 75) },
+          { name: "프론트/핵스쿼트", pattern: "squat", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeTopSets(75, 7, 65, 9, 2, 45, 0) },
+          { name: "시티드 레그 컬", pattern: "hinge", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 75, sets: makeStraightSets(40, 14, 3) },
+          { name: "레그 익스텐션", pattern: "squat", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(45, 14, 2) }
+        ]},
+        4: { label: "Day 4", sub: "어깨(밀프)·팔", exercises: [
+          { name: "바벨 밀리터리 프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeTopSets(50, 7, 45, 9, 2, 30, 40) },
+          { name: "덤벨 사이드 레터럴", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(10, 15, 4) },
+          { name: "인클라인 케이블 플라이", pattern: "press", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(15, 14, 3) },
+          { name: "이지바 컬", pattern: "accessory", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 60, sets: makeStraightSets(25, 11, 3) },
+          { name: "로프 푸쉬다운", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(25, 14, 3) }
+        ]}
+      },
+      3: {
+        1: { label: "Day 1", sub: "가슴(머신)·어깨·팔", exercises: [
+          { name: "머신 체스트 프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeTopSets(90, 7, 80, 9, 2, 55, 75) },
+          { name: "덤벨 플랫 프레스", pattern: "press", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeTopSets(30, 9, 25, 12, 1, 20, 0) },
+          { name: "케이블 레터럴 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(10, 15, 4) },
+          { name: "로프 푸쉬다운", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(25, 14, 3) }
+        ]},
+        2: { label: "Day 2", sub: "등(RDL·티바로우)", exercises: [
+          { name: "루마니안 데드리프트", pattern: "hinge", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 150, sets: makeTopSets(95, 7, 85, 9, 1, 60, 80) },
+          { name: "티바로우 / 머신 로우", pattern: "pull", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 90, sets: makeTopSets(65, 9, 55, 12, 2, 40, 0) },
+          { name: "스트레이트암 풀다운", pattern: "pull", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 75, sets: makeStraightSets(25, 14, 3) },
+          { name: "페이스풀", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 15, 3) },
+          { name: "해머 컬", pattern: "accessory", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 60, sets: makeStraightSets(15, 11, 2) }
+        ]},
+        3: { label: "Day 3", sub: "하체(프레스·스플릿)", exercises: [
+          { name: "레그 프레스", pattern: "squat", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeTopSets(150, 9, 130, 12, 2, 100, 125) },
+          { name: "덤벨 스플릿 스쿼트", pattern: "squat", useTopRamp: false, targetMin: 8, targetMax: 12, rest: 90, sets: makeStraightSets(20, 10, 3) },
+          { name: "라잉 레그 컬", pattern: "hinge", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 75, sets: makeStraightSets(35, 14, 3) },
+          { name: "카프 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(60, 15, 3) }
+        ]},
+        4: { label: "Day 4", sub: "어깨(머신)·상체·팔", exercises: [
+          { name: "머신 숄더프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeTopSets(65, 7, 55, 10, 2, 40, 55) },
+          { name: "페이스풀", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 15, 4) },
+          { name: "덤벨 벤치프레스", pattern: "press", useTopRamp: false, targetMin: 8, targetMax: 12, rest: 90, sets: makeStraightSets(25, 10, 3) },
+          { name: "케이블 컬", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 14, 3) },
+          { name: "원암 푸쉬다운", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(15, 14, 3) }
+        ]}
+      }
+    };
+
+    var DIET_ITEMS = [
+      { id: "breakfast", title: "아침 간편 고단백", sub: "쉐이크 / 그릭요거트 / 계란" },
+      { id: "lunch", title: "점심 일반식 고정", sub: "밥·국·반찬 정상 식사" },
+      { id: "dinner", title: "저녁 단백질 중심", sub: "탄수화물 소량 + 단백질 위주" },
+      { id: "walk", title: "걷기 유산소 20~30분", sub: "웨이트 직후 경사 걷기" },
+      { id: "creatine", title: "크레아틴 3~5g", sub: "수분 충분히 섭취" }
     ];
 
-    const DIET_ITEMS = [
-      { id: "breakfast", title: "아침 간편 고단백", sub: "쉐이크 / 그릭요거트 / 계란 등" },
-      { id: "lunch", title: "점심 일반식 고정", sub: "밥·국·반찬 정상 식사 (스트레스 최소화)" },
-      { id: "dinner", title: "저녁 단백질 중심 감량식", sub: "탄수화물 소량 + 단백질 위주" },
-      { id: "creatine", title: "크레아틴 3~5g 섭취", sub: "수분 충분히 함께 섭취" }
-    ];
-
-    function getSeedData() {
-      return {
-        workouts: [
-          {
-            id: "seed-day1",
-            date: "2026-12-16",
-            day: 1,
-            cycle: 1,
-            exercises: [
-              {
-                name: "바벨 벤치프레스",
-                type: "compound",
-                targetMin: 6,
-                targetMax: 8,
-                sets: [
-                  { w: 80, r: 6, done: true },
-                  { w: 80, r: 6, done: true },
-                  { w: 80, r: 6, done: true },
-                  { w: 90, r: 3, done: true }
-                ]
-              },
-              {
-                name: "인클라인 덤벨프레스",
-                type: "compound",
-                targetMin: 8,
-                targetMax: 12,
-                sets: [
-                  { w: 22, r: 12, done: true },
-                  { w: 22, r: 12, done: true },
-                  { w: 22, r: 12, done: true }
-                ]
-              },
-              {
-                name: "트라이셉스 푸쉬다운",
-                type: "isolation",
-                targetMin: 12,
-                targetMax: 15,
-                sets: [
-                  { w: 25, r: 15, done: true },
-                  { w: 25, r: 15, done: true },
-                  { w: 25, r: 15, done: true }
-                ]
-              }
-            ]
-          }
-        ],
-        diets: {},
-        swapHistory: []
-      };
+    function round5(n) {
+      return Math.max(0, Math.round(n / 5) * 5);
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getSeedData();
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.workouts)) parsed.workouts = [];
-        parsed.workouts = parsed.workouts.map(w => ({
-          ...w,
-          cycle: w.cycle ? Number(w.cycle) : 1
-        }));
-        if (!parsed.diets || typeof parsed.diets !== "object") parsed.diets = {};
-        if (!Array.isArray(parsed.swapHistory)) parsed.swapHistory = [];
-        return parsed;
-      } catch (err) {
-        return getSeedData();
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { workouts: [], diets: {}, swaps: [] };
+        var p = JSON.parse(raw);
+        return {
+          workouts: Array.isArray(p.workouts) ? p.workouts : [],
+          diets: p.diets && typeof p.diets === "object" ? p.diets : {},
+          swaps: Array.isArray(p.swaps) ? p.swaps : []
+        };
+      } catch (e) {
+        return { workouts: [], diets: {}, swaps: [] };
       }
     }
 
-    let state = loadState();
-    let currentDay = 1;
-    let currentCycle = 1;
-    let sessionExercises = [];
-    let swapTargetIndex = null;
-    let timerInterval = null;
-    let timerSec = 0;
+    var state = loadState();
+    var currentDay = 1;
+    var currentCycle = 1;
+    var sessionExercises = [];
+    var swapTargetIdx = null;
+    var timerInterval = null;
+    var timerSec = 0;
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        toast("저장 공간 오류");
-      }
+      } catch (e) {}
     }
 
     function toast(msg) {
-      const el = document.getElementById("toast");
+      var el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 1800);
+      setTimeout(function() { el.classList.remove("show"); }, 1800);
+    }
+
+    function pad2(n) {
+      return n < 10 ? "0" + n : "" + n;
     }
 
     function todayStr() {
-      const d = new Date();
-      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      var d = new Date();
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
     }
 
     function calc1RM(w, r) {
@@ -1325,94 +752,76 @@
       return r === 1 ? w : Math.round(w * (1 + r / 30) * 10) / 10;
     }
 
-    function extractWorkingStats(exRecord) {
-      if (!exRecord || !Array.isArray(exRecord.sets) || !exRecord.sets.length) return null;
-      const doneSets = exRecord.sets.filter(s => s.done !== false && Number(s.r) > 0);
-      if (!doneSets.length) return null;
-
-      const weights = doneSets.map(s => Number(s.w)).sort((a, b) => a - b);
-      const median = weights[Math.floor(weights.length / 2)];
-      // 탑셋(> median * 1.1) 제외
-      const workSets = doneSets.filter(s => Number(s.w) <= median * 1.1 || median === 0);
-      if (!workSets.length) return null;
-
-      const avgW = workSets.reduce((a, s) => a + Number(s.w), 0) / workSets.length;
-      const baseW = Math.round(avgW * 2) / 2;
-      const minReps = Math.min(...workSets.map(s => Number(s.r)));
-      const avgReps = Math.round((workSets.reduce((a, s) => a + Number(s.r), 0) / workSets.length) * 10) / 10;
-      const last1RM = Math.max(...doneSets.map(s => calc1RM(Number(s.w), Number(s.r))));
-
-      return { baseW, minReps, avgReps, last1RM, targetMin: exRecord.targetMin, targetMax: exRecord.targetMax };
+    function findTopSet(sets) {
+      for (var i = 0; i < sets.length; i++) {
+        if (sets[i].tag === "T") return sets[i];
+      }
+      return null;
     }
 
-    // 1순위: 동일 종목명 히스토리 -> 2순위: 교체/패턴 히스토리 이어받기 -> 3순위: null(기본값)
-    function getRecommendation(day, ex) {
-      const sorted = [...state.workouts].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    function applyTopRamp(ex) {
+      var topSet = findTopSet(ex.sets);
+      if (!topSet) return;
+      var topW = Number(topSet.w) || 0;
+      var topR = Number(topSet.r) || 8;
+      if (topW <= 0) return;
 
-      // 1순위: 동일 Day 우선, 없으면 전체 Day에서 동일 종목명 검색
-      let exactRecord = null;
-      for (const w of sorted) {
-        if (Number(w.day) !== Number(day)) continue;
-        const found = (w.exercises || []).find(e => e.name === ex.name);
-        if (found && extractWorkingStats(found)) {
-          exactRecord = found;
-          break;
+      var backR = Math.min(15, topR + 3);
+      var backW = round5(topW * 0.85);
+      var wIdx = 0;
+      var warmFactors = [0.55, 0.75];
+      var warmReps = [8, 4];
+
+      for (var i = 0; i < ex.sets.length; i++) {
+        var s = ex.sets[i];
+        if (s.tag === "W") {
+          var factor = warmFactors[wIdx] || 0.65;
+          s.w = round5(topW * factor);
+          s.r = warmReps[wIdx] || 6;
+          wIdx++;
+        } else if (s.tag === "B") {
+          s.w = backW;
+          s.r = backR;
         }
       }
-      if (!exactRecord) {
-        for (const w of sorted) {
-          const found = (w.exercises || []).find(e => e.name === ex.name);
-          if (found && extractWorkingStats(found)) {
-            exactRecord = found;
-            break;
+    }
+
+    function getRecommendation(ex) {
+      var sorted = state.workouts.slice().sort(function(a, b) {
+        return (b.date || "").localeCompare(a.date || "");
+      });
+
+      // 1순위: 동일 종목명 직전 기록
+      for (var i = 0; i < sorted.length; i++) {
+        var w = sorted[i];
+        var exList = w.exercises || [];
+        for (var j = 0; j < exList.length; j++) {
+          var found = exList[j];
+          if (found.name === ex.name && found.sets && found.sets.length) {
+            var top = findTopSet(found.sets) || found.sets[found.sets.length - 1];
+            var refW = Number(top.w) || 0;
+            var refR = Number(top.r) || 0;
+            var tMax = ex.targetMax || 10;
+            var tMin = ex.targetMin || 6;
+            var step = ex.useTopRamp ? 5 : 0;
+            if (refR >= tMax && step > 0) return { source: "동일종목", action: "up", recW: refW + step, delta: "+" + step + "kg", refW: refW, refR: refR };
+            if (refR <= tMin - 2 && refW >= step && step > 0) return { source: "동일종목", action: "down", recW: refW - step, delta: "-" + step + "kg", refW: refW, refR: refR };
+            return { source: "동일종목", action: "hold", recW: refW, delta: "유지", refW: refW, refR: refR };
           }
         }
       }
 
-      if (exactRecord) {
-        const stats = extractWorkingStats(exactRecord);
-        const tMax = ex.targetMax || stats.targetMax || 12;
-        const tMin = ex.targetMin || stats.targetMin || 8;
-        const step = ex.type === "compound" ? 2.5 : 1;
-
-        if (stats.minReps >= tMax) {
-          return { source: "exact", action: "up", recW: stats.baseW + step, delta: "+" + step + "kg", baseW: stats.baseW, avgReps: stats.avgReps, last1RM: stats.last1RM };
-        }
-        if (stats.minReps <= tMin - 2 && stats.baseW > 0) {
-          return { source: "exact", action: "down", recW: Math.max(0, stats.baseW - step), delta: "-" + step + "kg", baseW: stats.baseW, avgReps: stats.avgReps, last1RM: stats.last1RM };
-        }
-        return { source: "exact", action: "hold", recW: stats.baseW, delta: "유지", baseW: stats.baseW, avgReps: stats.avgReps, last1RM: stats.last1RM };
-      }
-
-      // 2순위: 교체 이력 또는 동일 패턴 그룹에서 보수적 시작 중량(88%, 0.5kg 반올림) 이어받기
-      const pattern = ex.pattern || getPattern(ex.name);
-      const relatedNames = new Set();
-      if (pattern) {
-        Object.keys(EXERCISE_PATTERN_MAP).forEach(k => {
-          if (EXERCISE_PATTERN_MAP[k] === pattern) relatedNames.add(k);
-        });
-      }
-      (state.swapHistory || []).forEach(sh => {
-        if (sh.to === ex.name && sh.from) relatedNames.add(sh.from);
-        if (sh.from === ex.name && sh.to) relatedNames.add(sh.to);
-      });
-
-      if (relatedNames.size > 0) {
-        for (const w of sorted) {
-          const found = (w.exercises || []).find(e => relatedNames.has(e.name) && extractWorkingStats(e));
-          if (found) {
-            const stats = extractWorkingStats(found);
-            const inheritedW = stats.baseW > 0 ? Math.max(0, Math.round((stats.baseW * 0.88) * 2) / 2) : 0;
-            return {
-              source: "pattern",
-              action: "hold",
-              recW: inheritedW,
-              delta: "패턴 이어받기",
-              baseW: stats.baseW,
-              avgReps: stats.avgReps,
-              last1RM: stats.last1RM,
-              fromName: found.name
-            };
+      // 2순위: 동일 패턴 그룹 직전 기록 (사이클 로테이션·교체 이어받기)
+      for (var k = 0; k < sorted.length; k++) {
+        var wk = sorted[k];
+        var exList2 = wk.exercises || [];
+        for (var m = 0; m < exList2.length; m++) {
+          var f2 = exList2[m];
+          if (f2.pattern === ex.pattern && f2.sets && f2.sets.length) {
+            var top2 = findTopSet(f2.sets) || f2.sets[f2.sets.length - 1];
+            var baseW = Number(top2.w) || 0;
+            var inherited = ex.useTopRamp ? round5(baseW * 0.9) : baseW;
+            return { source: f2.name + " 연계", action: "hold", recW: inherited, delta: "패턴연계", refW: baseW, refR: Number(top2.r) || 0 };
           }
         }
       }
@@ -1420,139 +829,173 @@
       return null;
     }
 
-    function loadDay(day, cycleOverride) {
-      currentDay = Number(day);
-      if (cycleOverride) currentCycle = Number(cycleOverride);
-
-      const tpl = DEFAULT_ROUTINES[currentDay];
-      const sourceExercises = (tpl.cycles && tpl.cycles[currentCycle]) ? tpl.cycles[currentCycle] : tpl.cycles[1];
-
-      document.querySelectorAll("#cycleToggle .cycle-btn").forEach(btn => {
-        btn.classList.toggle("active", Number(btn.dataset.cycle) === currentCycle);
-      });
-
-      sessionExercises = sourceExercises.map(ex => ({
-        name: ex.name,
-        type: ex.type,
-        pattern: getPattern(ex.name),
-        targetMin: ex.targetMin,
-        targetMax: ex.targetMax,
-        rest: ex.rest,
-        custom: false,
-        swappedFrom: null,
-        sets: ex.sets.map(s => ({ w: s.w, r: s.r, done: false }))
-      }));
-
+    function loadRoutine(day, cycle) {
+      if (typeof day === "undefined") day = currentDay;
+      if (typeof cycle === "undefined") cycle = currentCycle;
+      currentDay = day;
+      currentCycle = cycle;
+      var cObj = CYCLE_ROUTINES[cycle] || CYCLE_ROUTINES[1];
+      var tpl = cObj[day] || CYCLE_ROUTINES[1][day];
+      sessionExercises = [];
+      for (var i = 0; i < tpl.exercises.length; i++) {
+        var ex = tpl.exercises[i];
+        var newSets = [];
+        for (var s = 0; s < ex.sets.length; s++) {
+          newSets.push({ tag: ex.sets[s].tag, w: ex.sets[s].w, r: ex.sets[s].r, done: false });
+        }
+        sessionExercises.push({
+          name: ex.name,
+          pattern: ex.pattern,
+          useTopRamp: !!ex.useTopRamp,
+          targetMin: ex.targetMin,
+          targetMax: ex.targetMax,
+          rest: ex.rest,
+          custom: false,
+          sets: newSets
+        });
+      }
       renderDayTabs();
+      renderCycleTabs();
       renderExercises();
       updateSummary();
     }
 
     function renderDayTabs() {
-      const wrap = document.getElementById("dayTabs");
-      wrap.innerHTML = Object.keys(DEFAULT_ROUTINES).map(k => {
-        const d = DEFAULT_ROUTINES[k];
-        const active = Number(k) === currentDay ? "active" : "";
-        return '<button type="button" class="day-tab ' + active + '" data-day="' + k + '">' + d.label + '<span>' + d.sub + '</span></button>';
-      }).join("");
+      var wrap = document.getElementById("dayTabs");
+      var html = "";
+      for (var d = 1; d <= 4; d++) {
+        var info = CYCLE_ROUTINES[currentCycle][d];
+        var cls = d === currentDay ? "day-tab active" : "day-tab";
+        html += '<button class="' + cls + '" data-day="' + d + '">' + info.label + '<span>' + info.sub + '</span></button>';
+      }
+      wrap.innerHTML = html;
+      var btns = wrap.querySelectorAll(".day-tab");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function() {
+          loadRoutine(Number(this.getAttribute("data-day")), currentCycle);
+        });
+      }
+    }
 
-      wrap.querySelectorAll(".day-tab").forEach(btn => {
-        btn.addEventListener("click", () => loadDay(Number(btn.dataset.day), currentCycle));
-      });
+    function renderCycleTabs() {
+      var btns = document.querySelectorAll(".cycle-btn");
+      for (var i = 0; i < btns.length; i++) {
+        var c = Number(btns[i].getAttribute("data-cycle"));
+        if (c === currentCycle) btns[i].classList.add("active");
+        else btns[i].classList.remove("active");
+      }
     }
 
     function renderExercises() {
-      const list = document.getElementById("exerciseList");
-      list.innerHTML = sessionExercises.map((ex, i) => {
-        const rec = getRecommendation(currentDay, ex);
-        let badges = "";
-        if (ex.custom) badges += '<span class="badge custom">수동 추가</span>';
-        if (ex.swappedFrom) badges += '<span class="badge pattern">교체됨 (' + ex.swappedFrom + ')</span>';
+      var list = document.getElementById("exerciseList");
+      var html = "";
 
+      for (var i = 0; i < sessionExercises.length; i++) {
+        var ex = sessionExercises[i];
+        var rec = getRecommendation(ex);
+        var badges = '<span class="badge">' + currentCycle + '사이클</span>';
+        if (ex.custom) badges += '<span class="badge custom">수동 추가</span>';
         if (rec) {
-          if (rec.source === "pattern") {
-            badges += '<span class="badge">참고 ' + rec.fromName + ' ' + rec.baseW + 'kg</span>';
-            badges += '<span class="badge pattern">패턴 이어받기 ' + rec.recW + 'kg</span>';
-          } else {
-            const cls = rec.action === "up" ? "up" : rec.action === "down" ? "down" : "hold";
-            const icon = rec.action === "up" ? "▲" : rec.action === "down" ? "▼" : "●";
-            badges += '<span class="badge">직전 ' + rec.baseW + 'kg×' + rec.avgReps + '</span>';
-            badges += '<span class="badge ' + cls + '">추천 ' + icon + ' ' + rec.recW + 'kg (' + rec.delta + ')</span>';
-            badges += '<span class="badge">직전 1RM ' + rec.last1RM + 'kg</span>';
-          }
+          var cls = rec.action === "up" ? "up" : rec.action === "down" ? "down" : "hold";
+          var icon = rec.action === "up" ? "▲" : rec.action === "down" ? "▼" : "●";
+          badges += '<span class="badge">' + rec.source + ' ' + rec.refW + 'kg×' + rec.refR + '</span>';
+          badges += '<span class="badge ' + cls + '">추천 ' + icon + ' ' + rec.recW + 'kg (' + rec.delta + ')</span>';
         } else {
           badges += '<span class="badge">첫 기록</span>';
         }
 
-        const setsHtml = ex.sets.map((s, si) =>
-          '<div class="set-row">' +
-            '<div class="set-num">' + (si + 1) + '</div>' +
-            '<div class="input-wrap">' +
-              '<input type="number" step="0.5" value="' + s.w + '" data-ex="' + i + '" data-set="' + si + '" data-field="w" />' +
-              '<span class="unit">kg</span>' +
-            '</div>' +
-            '<div class="input-wrap">' +
-              '<input type="number" step="1" value="' + s.r + '" data-ex="' + i + '" data-set="' + si + '" data-field="r" />' +
-              '<span class="unit">회</span>' +
-            '</div>' +
-            '<button type="button" class="check-btn ' + (s.done ? "done" : "") + '" data-ex="' + i + '" data-set="' + si + '" data-action="toggle">' + (s.done ? "✓" : "완료") + '</button>' +
-          '</div>'
-        ).join("");
+        var setsHtml = "";
+        for (var si = 0; si < ex.sets.length; si++) {
+          var s = ex.sets[si];
+          var tag = s.tag || "S";
+          var doneCls = s.done ? "check-btn done" : "check-btn";
+          var doneTxt = s.done ? "✓" : "완료";
+          setsHtml +=
+            '<div class="set-row">' +
+              '<div class="set-tag ' + tag + '">' + (s.tag || (si + 1)) + '</div>' +
+              '<div class="input-wrap">' +
+                '<input type="number" step="5" value="' + s.w + '" data-ex="' + i + '" data-set="' + si + '" data-field="w" />' +
+                '<span class="unit">kg</span>' +
+              '</div>' +
+              '<div class="input-wrap">' +
+                '<input type="number" step="1" value="' + s.r + '" data-ex="' + i + '" data-set="' + si + '" data-field="r" />' +
+                '<span class="unit">회</span>' +
+              '</div>' +
+              '<button class="' + doneCls + '" data-ex="' + i + '" data-set="' + si + '" data-action="toggle">' + doneTxt + '</button>' +
+            '</div>';
+        }
 
-        return (
+        var recBtn = rec ? '<button class="btn btn-sm btn-green" data-ex="' + i + '" data-action="applyRec">추천 적용</button>' : '';
+        var rampBtn = ex.useTopRamp ? '<button class="btn btn-sm" data-ex="' + i + '" data-action="calcRamp">탑셋→W/B 계산</button>' : '';
+
+        html +=
           '<div class="card">' +
             '<div class="ex-head">' +
-              '<div class="ex-info">' +
+              '<div>' +
                 '<div class="ex-name">' + ex.name + '</div>' +
                 '<div class="ex-meta">목표 ' + ex.targetMin + '~' + ex.targetMax + '회 · 휴식 ' + ex.rest + '초</div>' +
               '</div>' +
-              '<div class="ex-head-actions">' +
-                (rec ? '<button type="button" class="btn btn-sm btn-green" data-ex="' + i + '" data-action="applyRec">추천 적용</button>' : '') +
-                '<button type="button" class="btn btn-sm btn-blue" data-ex="' + i + '" data-action="swapEx">교체</button>' +
-                '<button type="button" class="btn btn-sm btn-danger" data-ex="' + i + '" data-action="removeEx">삭제</button>' +
+              '<div class="ex-actions">' +
+                recBtn +
+                '<button class="btn btn-sm" data-ex="' + i + '" data-action="swapEx">교체</button>' +
+                '<button class="btn btn-sm btn-danger" data-ex="' + i + '" data-action="removeEx">삭제</button>' +
               '</div>' +
             '</div>' +
             '<div class="badge-row">' + badges + '</div>' +
             '<div class="set-table">' + setsHtml + '</div>' +
             '<div class="set-actions">' +
-              '<button type="button" class="btn btn-sm" data-ex="' + i + '" data-action="addSet">+ 세트</button>' +
-              '<button type="button" class="btn btn-sm" data-ex="' + i + '" data-action="removeSet">- 세트</button>' +
+              rampBtn +
+              '<button class="btn btn-sm" data-ex="' + i + '" data-action="addSet">+ 세트</button>' +
+              '<button class="btn btn-sm" data-ex="' + i + '" data-action="removeSet">- 세트</button>' +
             '</div>' +
-          '</div>'
-        );
-      }).join("");
+          '</div>';
+      }
 
-      list.querySelectorAll("input").forEach(inp => {
-        inp.addEventListener("input", e => {
-          const exIdx = Number(e.target.dataset.ex);
-          const setIdx = Number(e.target.dataset.set);
-          const field = e.target.dataset.field;
-          sessionExercises[exIdx].sets[setIdx][field] = Number(e.target.value) || 0;
+      list.innerHTML = html;
+
+      var inputs = list.querySelectorAll("input");
+      for (var k = 0; k < inputs.length; k++) {
+        inputs[k].addEventListener("change", function() {
+          var exIdx = Number(this.getAttribute("data-ex"));
+          var setIdx = Number(this.getAttribute("data-set"));
+          var field = this.getAttribute("data-field");
+          var ex = sessionExercises[exIdx];
+          ex.sets[setIdx][field] = Number(this.value) || 0;
+
+          if (document.getElementById("autoTopToggle").checked && ex.useTopRamp && ex.sets[setIdx].tag === "T") {
+            applyTopRamp(ex);
+            renderExercises();
+            toast("탑셋 기준 웜업·백오프 자동 반영됨");
+          }
           updateSummary();
         });
-      });
+      }
 
-      list.querySelectorAll("button[data-action]").forEach(btn => {
-        btn.addEventListener("click", e => {
-          const el = e.currentTarget;
-          const exIdx = Number(el.dataset.ex);
-          const setIdx = Number(el.dataset.set);
-          const action = el.dataset.action;
+      var actBtns = list.querySelectorAll("button[data-action]");
+      for (var b = 0; b < actBtns.length; b++) {
+        actBtns[b].addEventListener("click", function() {
+          var exIdx = Number(this.getAttribute("data-ex"));
+          var setIdx = Number(this.getAttribute("data-set"));
+          var action = this.getAttribute("data-action");
+          var ex = sessionExercises[exIdx];
 
           if (action === "toggle") {
-            const target = sessionExercises[exIdx].sets[setIdx];
-            target.done = !target.done;
-            if (target.done) startTimer(sessionExercises[exIdx].rest || 60);
+            ex.sets[setIdx].done = !ex.sets[setIdx].done;
+            if (ex.sets[setIdx].done) startTimer(ex.rest || 90);
             renderExercises();
             updateSummary();
+          } else if (action === "calcRamp") {
+            applyTopRamp(ex);
+            renderExercises();
+            toast(ex.name + " 웜업·백오프 재계산 완료");
           } else if (action === "addSet") {
-            const last = sessionExercises[exIdx].sets[sessionExercises[exIdx].sets.length - 1] || { w: 20, r: 10 };
-            sessionExercises[exIdx].sets.push({ w: last.w, r: last.r, done: false });
+            var last = ex.sets.length ? ex.sets[ex.sets.length - 1] : { tag: "B", w: 40, r: 10 };
+            ex.sets.push({ tag: last.tag, w: last.w, r: last.r, done: false });
             renderExercises();
             updateSummary();
           } else if (action === "removeSet") {
-            if (sessionExercises[exIdx].sets.length > 1) {
-              sessionExercises[exIdx].sets.pop();
+            if (ex.sets.length > 1) {
+              ex.sets.pop();
               renderExercises();
               updateSummary();
             }
@@ -1560,341 +1003,320 @@
             sessionExercises.splice(exIdx, 1);
             renderExercises();
             updateSummary();
-          } else if (action === "applyRec") {
-            const rec = getRecommendation(currentDay, sessionExercises[exIdx]);
-            if (rec) {
-              sessionExercises[exIdx].sets.forEach(s => { s.w = rec.recW; });
-              renderExercises();
-              updateSummary();
-              toast(sessionExercises[exIdx].name + ": " + rec.recW + "kg 적용");
-            }
           } else if (action === "swapEx") {
             openSwapModal(exIdx);
+          } else if (action === "applyRec") {
+            var rec = getRecommendation(ex);
+            if (rec) {
+              var tSet = findTopSet(ex.sets);
+              if (tSet) {
+                tSet.w = rec.recW;
+                if (ex.useTopRamp) applyTopRamp(ex);
+              } else {
+                for (var s = 0; s < ex.sets.length; s++) ex.sets[s].w = rec.recW;
+              }
+              renderExercises();
+              updateSummary();
+              toast(ex.name + ": " + rec.recW + "kg 적용");
+            }
           }
         });
-      });
+      }
     }
 
-    function updateSummary() {
-      let vol = 0;
-      let doneCount = 0;
-      let totalCount = 0;
-      let max1RM = 0;
+    function openSwapModal(exIdx) {
+      swapTargetIdx = exIdx;
+      var ex = sessionExercises[exIdx];
+      var list = ALTERNATIVES[ex.pattern] || ALTERNATIVES.accessory;
+      document.getElementById("swapDesc").textContent = "'" + ex.name + "' 대체 종목을 선택하세요.";
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        var opt = list[i];
+        html +=
+          '<button class="swap-option" data-opt="' + i + '">' +
+            '<div class="swap-tag">' + opt.tag + '</div>' +
+            '<div style="font-size:14px; font-weight:700; margin-top:2px;">' + opt.name + '</div>' +
+            '<div style="font-size:11px; color:var(--muted);">기준 ' + opt.topW + 'kg × ' + opt.reps + '회 · 휴식 ' + opt.rest + '초</div>' +
+          '</button>';
+      }
+      document.getElementById("swapOptions").innerHTML = html;
 
-      sessionExercises.forEach(ex => {
-        ex.sets.forEach(s => {
+      var optBtns = document.querySelectorAll(".swap-option");
+      for (var k = 0; k < optBtns.length; k++) {
+        optBtns[k].addEventListener("click", function() {
+          var opt = list[Number(this.getAttribute("data-opt"))];
+          var prevName = ex.name;
+          ex.name = opt.name;
+          ex.pattern = opt.pattern;
+          ex.rest = opt.rest;
+          ex.custom = true;
+          if (ex.useTopRamp) {
+            var tSet = findTopSet(ex.sets);
+            if (tSet) tSet.w = opt.topW;
+            applyTopRamp(ex);
+          } else {
+            for (var s = 0; s < ex.sets.length; s++) ex.sets[s].w = opt.topW;
+          }
+          state.swaps.unshift({ date: todayStr(), from: prevName, to: opt.name, pattern: opt.pattern });
+          saveState();
+          document.getElementById("swapModal").classList.remove("show");
+          renderExercises();
+          updateSummary();
+          toast(prevName + " → " + opt.name + " 교체됨");
+        });
+      }
+      document.getElementById("swapModal").classList.add("show");
+    }
+
+    document.getElementById("closeSwapModalBtn").addEventListener("click", function() {
+      document.getElementById("swapModal").classList.remove("show");
+    });
+
+    function updateSummary() {
+      var vol = 0, doneCount = 0, totalCount = 0, max1RM = 0;
+      for (var i = 0; i < sessionExercises.length; i++) {
+        var sets = sessionExercises[i].sets;
+        for (var j = 0; j < sets.length; j++) {
+          var s = sets[j];
           totalCount++;
           if (s.done) {
             doneCount++;
             vol += (Number(s.w) || 0) * (Number(s.r) || 0);
-            const rm = calc1RM(Number(s.w) || 0, Number(s.r) || 0);
+            var rm = calc1RM(Number(s.w) || 0, Number(s.r) || 0);
             if (rm > max1RM) max1RM = rm;
           }
-        });
-      });
-
+        }
+      }
       document.getElementById("statVolume").textContent = Math.round(vol).toLocaleString() + "kg";
       document.getElementById("statSets").textContent = doneCount + "/" + totalCount;
       document.getElementById("stat1RM").textContent = max1RM + "kg";
     }
 
-    // 대체 종목 교체 모달 (허리 보호 / 기구 대기·머신 대체 분류)
-    const swapModal = document.getElementById("swapModal");
-    function openSwapModal(exIdx) {
-      swapTargetIndex = exIdx;
-      const ex = sessionExercises[exIdx];
-      document.getElementById("swapModalSubtitle").textContent = "'" + ex.name + "' 대신 진행할 대체 종목을 고르세요.";
-      const alts = ALTERNATIVES_MAP[ex.name] || GENERIC_ALTERNATIVES;
-
-      const spineAlts = alts.filter(a => a.tag === "spine");
-      const equipAlts = alts.filter(a => a.tag !== "spine");
-
-      const renderGroup = (title, items) => {
-        if (!items.length) return "";
-        return (
-          '<div class="alt-section-title">' + title + '</div>' +
-          items.map(alt => {
-            const tagLabel = alt.tag === "spine" ? "허리 보호" : "기구 대체";
-            return (
-              '<button type="button" class="alt-item" data-alt-name="' + encodeURIComponent(alt.name) + '">' +
-                '<div>' +
-                  '<div class="alt-title">' + alt.name + '</div>' +
-                  '<div class="alt-desc">' + alt.desc + ' · 권장 ' + alt.w + 'kg×' + alt.r + '회</div>' +
-                '</div>' +
-                '<span class="badge ' + alt.tag + '">' + tagLabel + '</span>' +
-              '</button>'
-            );
-          }).join("")
-        );
-      };
-
-      const wrap = document.getElementById("swapAltList");
-      wrap.innerHTML =
-        renderGroup("🛡️ 허리 보호 (부상 예방)", spineAlts) +
-        renderGroup("🔄 기구 대기 · 머신 대체", equipAlts);
-
-      wrap.querySelectorAll(".alt-item").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const altName = decodeURIComponent(btn.dataset.altName);
-          const alt = alts.find(a => a.name === altName);
-          if (!alt || swapTargetIndex === null) return;
-
-          const target = sessionExercises[swapTargetIndex];
-          const prevName = target.name;
-          const pattern = getPattern(alt.name) || target.pattern || getPattern(prevName);
-
-          state.swapHistory.unshift({
-            from: prevName,
-            to: alt.name,
-            pattern: pattern || "general",
-            day: currentDay,
-            cycle: currentCycle,
-            date: todayStr()
-          });
-          if (state.swapHistory.length > 50) state.swapHistory.pop();
-
-          target.swappedFrom = prevName;
-          target.name = alt.name;
-          target.type = alt.type;
-          target.pattern = pattern;
-          target.targetMin = alt.min;
-          target.targetMax = alt.max;
-          target.sets = target.sets.map(() => ({ w: alt.w, r: alt.r, done: false }));
-
-          saveState();
-          swapModal.classList.remove("show");
-          renderExercises();
-          renderHistory();
-          updateSummary();
-          toast("'" + alt.name + "'(으)로 교체됨");
-        });
-      });
-
-      swapModal.classList.add("show");
-    }
-
-    document.getElementById("closeSwapModalBtn").addEventListener("click", () => {
-      swapModal.classList.remove("show");
-    });
-
-    // 휴식 타이머
     function startTimer(sec) {
       clearInterval(timerInterval);
       timerSec = sec;
       document.getElementById("timerBar").classList.add("show");
-      const draw = () => {
-        const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
-        const s = String(timerSec % 60).padStart(2, "0");
+      function draw() {
+        var m = pad2(Math.floor(timerSec / 60));
+        var s = pad2(timerSec % 60);
         document.getElementById("timerText").textContent = m + ":" + s;
-      };
+      }
       draw();
-      timerInterval = setInterval(() => {
+      timerInterval = setInterval(function() {
         timerSec--;
         if (timerSec <= 0) {
           clearInterval(timerInterval);
           document.getElementById("timerBar").classList.remove("show");
-          toast("휴식 끝! 다음 세트 시작");
+          toast("휴식 끝!");
           return;
         }
         draw();
       }, 1000);
     }
 
-    document.getElementById("timerAdd30").addEventListener("click", () => {
-      timerSec += 30;
-    });
-    document.getElementById("timerStop").addEventListener("click", () => {
+    document.getElementById("timerAdd30").addEventListener("click", function() { timerSec += 30; });
+    document.getElementById("timerStop").addEventListener("click", function() {
       clearInterval(timerInterval);
       document.getElementById("timerBar").classList.remove("show");
     });
 
-    // 통합 사이클 토글 (Day 1~4)
-    document.querySelectorAll("#cycleToggle .cycle-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        loadDay(currentDay, Number(btn.dataset.cycle));
+    var cycleBtns = document.querySelectorAll(".cycle-btn");
+    for (var cb = 0; cb < cycleBtns.length; cb++) {
+      cycleBtns[cb].addEventListener("click", function() {
+        loadRoutine(currentDay, Number(this.getAttribute("data-cycle")));
       });
-    });
+    }
 
-    // 추천 일괄 적용
-    document.getElementById("applyAllBtn").addEventListener("click", () => {
-      let applied = 0;
-      sessionExercises.forEach(ex => {
-        const rec = getRecommendation(currentDay, ex);
+    document.getElementById("applyAllBtn").addEventListener("click", function() {
+      var applied = 0;
+      for (var i = 0; i < sessionExercises.length; i++) {
+        var ex = sessionExercises[i];
+        var rec = getRecommendation(ex);
         if (rec) {
-          ex.sets.forEach(s => { s.w = rec.recW; });
+          var tSet = findTopSet(ex.sets);
+          if (tSet) {
+            tSet.w = rec.recW;
+            if (ex.useTopRamp) applyTopRamp(ex);
+          } else {
+            for (var s = 0; s < ex.sets.length; s++) ex.sets[s].w = rec.recW;
+          }
           applied++;
         }
-      });
+      }
       renderExercises();
       updateSummary();
-      toast(applied ? applied + "개 종목 추천 무게 적용됨" : "적용할 직전 기록이 없습니다");
+      toast(applied ? applied + "개 종목 추천 적용됨" : "적용할 직전 기록이 없습니다");
     });
 
-    // 수동 종목 추가 모달
-    const addModal = document.getElementById("addModal");
-    document.getElementById("openAddModalBtn").addEventListener("click", () => {
+    var addModal = document.getElementById("addModal");
+    document.getElementById("openAddModalBtn").addEventListener("click", function() {
       document.getElementById("customName").value = "";
       addModal.classList.add("show");
     });
-    document.getElementById("closeAddModalBtn").addEventListener("click", () => {
+    document.getElementById("closeAddModalBtn").addEventListener("click", function() {
       addModal.classList.remove("show");
     });
-    document.getElementById("confirmAddBtn").addEventListener("click", () => {
-      const name = document.getElementById("customName").value.trim();
-      if (!name) return toast("종목명을 입력해주세요");
-      const type = document.getElementById("customType").value;
-      const rest = Math.max(30, Number(document.getElementById("customRest").value) || 60);
-      const setCount = Math.min(8, Math.max(1, Number(document.getElementById("customSets").value) || 3));
-      const targetMax = Math.max(3, Number(document.getElementById("customTargetReps").value) || 12);
-      const weight = Math.max(0, Number(document.getElementById("customWeight").value) || 0);
+    document.getElementById("confirmAddBtn").addEventListener("click", function() {
+      var name = document.getElementById("customName").value.trim();
+      if (!name) { toast("종목명을 입력하세요"); return; }
+      var pattern = document.getElementById("customPattern").value;
+      var rest = Number(document.getElementById("customRest").value) || 60;
+      var w = round5(Number(document.getElementById("customWeight").value) || 25);
+      var r = Number(document.getElementById("customReps").value) || 10;
 
       sessionExercises.push({
-        name,
-        type,
-        pattern: getPattern(name),
-        targetMin: Math.max(1, targetMax - 4),
-        targetMax,
-        rest,
+        name: name,
+        pattern: pattern,
+        useTopRamp: false,
+        targetMin: Math.max(4, r - 2),
+        targetMax: r + 2,
+        rest: rest,
         custom: true,
-        swappedFrom: null,
-        sets: Array.from({ length: setCount }, () => ({ w: weight, r: targetMax, done: false }))
+        sets: makeStraightSets(w, r, 3)
       });
-
       addModal.classList.remove("show");
       renderExercises();
       updateSummary();
-      toast("'" + name + "' 추가 완료");
+      toast("'" + name + "' 추가됨");
     });
 
-    // 운동 기록 저장
-    document.getElementById("saveWorkoutBtn").addEventListener("click", () => {
-      const saved = {
+    document.getElementById("saveWorkoutBtn").addEventListener("click", function() {
+      var exCopy = [];
+      for (var i = 0; i < sessionExercises.length; i++) {
+        var ex = sessionExercises[i];
+        var sCopy = [];
+        for (var j = 0; j < ex.sets.length; j++) {
+          sCopy.push({ tag: ex.sets[j].tag, w: ex.sets[j].w, r: ex.sets[j].r, done: ex.sets[j].done });
+        }
+        exCopy.push({
+          name: ex.name,
+          pattern: ex.pattern,
+          useTopRamp: ex.useTopRamp,
+          targetMin: ex.targetMin,
+          targetMax: ex.targetMax,
+          custom: !!ex.custom,
+          sets: sCopy
+        });
+      }
+      state.workouts.unshift({
         id: "w-" + Date.now(),
         date: todayStr(),
         day: currentDay,
         cycle: currentCycle,
-        exercises: sessionExercises.map(ex => ({
-          name: ex.name,
-          type: ex.type,
-          pattern: ex.pattern || getPattern(ex.name),
-          targetMin: ex.targetMin,
-          targetMax: ex.targetMax,
-          custom: !!ex.custom,
-          swappedFrom: ex.swappedFrom || null,
-          sets: ex.sets.map(s => ({ w: s.w, r: s.r, done: s.done }))
-        }))
-      };
-      state.workouts.unshift(saved);
+        exercises: exCopy
+      });
       saveState();
       renderExercises();
       renderHistory();
-      toast("오늘 운동 기록 저장 완료!");
+      toast("Day " + currentDay + " (" + currentCycle + "사이클) 저장 완료!");
     });
 
-    // 식단 · 체중 탭
     function renderDiet() {
-      const t = todayStr();
-      const entry = state.diets[t] || { checks: {}, weight: "", fat: "", note: "" };
-      const doneCount = DIET_ITEMS.filter(d => entry.checks && entry.checks[d.id]).length;
+      var t = todayStr();
+      var entry = state.diets[t] || { checks: {}, weight: "", fat: "", note: "" };
+      var doneCount = 0;
+      for (var i = 0; i < DIET_ITEMS.length; i++) {
+        if (entry.checks[DIET_ITEMS[i].id]) doneCount++;
+      }
       document.getElementById("dietRateText").textContent = "오늘 완료율 " + Math.round((doneCount / DIET_ITEMS.length) * 100) + "%";
 
-      const wrap = document.getElementById("dietChecklist");
-      wrap.innerHTML = DIET_ITEMS.map(d => {
-        const checked = !!(entry.checks && entry.checks[d.id]);
-        return (
+      var wrap = document.getElementById("dietChecklist");
+      var html = "";
+      for (var j = 0; j < DIET_ITEMS.length; j++) {
+        var d = DIET_ITEMS[j];
+        var checked = !!entry.checks[d.id];
+        html +=
           '<div class="diet-item">' +
             '<div>' +
               '<div class="diet-title">' + d.title + '</div>' +
               '<div class="diet-sub">' + d.sub + '</div>' +
             '</div>' +
-            '<button type="button" class="check-btn ' + (checked ? "done" : "") + '" style="width:62px; flex-shrink:0;" data-diet="' + d.id + '">' + (checked ? "✓" : "체크") + '</button>' +
-          '</div>'
-        );
-      }).join("");
+            '<button class="check-btn ' + (checked ? "done" : "") + '" style="width:62px;" data-diet="' + d.id + '">' +
+              (checked ? "✓" : "체크") +
+            '</button>' +
+          '</div>';
+      }
+      wrap.innerHTML = html;
 
-      wrap.querySelectorAll("button[data-diet]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.diet;
+      var dBtns = wrap.querySelectorAll("button[data-diet]");
+      for (var k = 0; k < dBtns.length; k++) {
+        dBtns[k].addEventListener("click", function() {
+          var id = this.getAttribute("data-diet");
           if (!state.diets[t]) state.diets[t] = { checks: {}, weight: "", fat: "", note: "" };
-          if (!state.diets[t].checks) state.diets[t].checks = {};
           state.diets[t].checks[id] = !state.diets[t].checks[id];
           saveState();
           renderDiet();
         });
-      });
+      }
 
       document.getElementById("bodyWeight").value = entry.weight || "";
       document.getElementById("bodyFat").value = entry.fat || "";
       document.getElementById("bodyNote").value = entry.note || "";
     }
 
-    document.getElementById("saveDietBtn").addEventListener("click", () => {
-      const t = todayStr();
+    document.getElementById("saveDietBtn").addEventListener("click", function() {
+      var t = todayStr();
       if (!state.diets[t]) state.diets[t] = { checks: {} };
       state.diets[t].weight = document.getElementById("bodyWeight").value;
       state.diets[t].fat = document.getElementById("bodyFat").value;
       state.diets[t].note = document.getElementById("bodyNote").value.trim();
       saveState();
-      toast("식단 · 체중 기록 저장 완료!");
+      toast("식단 · 체중 저장 완료!");
     });
 
-    // 히스토리 탭
     function renderHistory() {
-      const swapWrap = document.getElementById("swapHistoryList");
-      const swaps = state.swapHistory || [];
-      if (!swaps.length) {
-        swapWrap.innerHTML = '<div class="ex-meta" style="margin-top:4px;">교체 이력이 아직 없습니다.</div>';
-      } else {
-        swapWrap.innerHTML = swaps.slice(0, 8).map(sh =>
-          '<div class="swap-log-item">' + sh.date + ' · Day ' + sh.day + ' (' + (sh.cycle === 2 ? "2사이클+" : "1사이클") + ') : <b>' + sh.from + '</b> → <b>' + sh.to + '</b></div>'
-        ).join("");
-      }
-
-      const wrap = document.getElementById("historyList");
+      var wrap = document.getElementById("historyList");
       if (!state.workouts.length) {
         wrap.innerHTML = '<div class="card"><div class="ex-meta">아직 저장된 운동 기록이 없습니다.</div></div>';
         return;
       }
-      wrap.innerHTML = state.workouts.map((w, idx) => {
-        const vol = (w.exercises || []).reduce((acc, ex) =>
-          acc + (ex.sets || []).filter(s => s.done !== false).reduce((a, s) => a + (Number(s.w) || 0) * (Number(s.r) || 0), 0), 0
-        );
-        const detail = (w.exercises || []).map(ex => {
-          const setTxt = (ex.sets || []).filter(s => s.done !== false).map(s => s.w + "×" + s.r).join(", ");
-          const tag = ex.custom ? " (추가)" : (ex.swappedFrom ? " (교체)" : "");
-          return '<div>• <b>' + ex.name + '</b>' + tag + ': ' + (setTxt || "-") + '</div>';
-        }).join("");
-        const cycleLabel = (Number(w.cycle) === 2) ? " (2사이클+)" : " (1사이클)";
-        return (
+      var html = "";
+      for (var idx = 0; idx < state.workouts.length; idx++) {
+        var w = state.workouts[idx];
+        var exArr = w.exercises || [];
+        var vol = 0;
+        var detail = "";
+        for (var i = 0; i < exArr.length; i++) {
+          var ex = exArr[i];
+          var sets = ex.sets || [];
+          var txtArr = [];
+          for (var j = 0; j < sets.length; j++) {
+            var s = sets[j];
+            if (s.done !== false) vol += (Number(s.w) || 0) * (Number(s.r) || 0);
+            txtArr.push((s.tag || "") + s.w + "×" + s.r);
+          }
+          detail += '<div>• <b>' + ex.name + '</b>: ' + txtArr.join(" / ") + '</div>';
+        }
+        html +=
           '<div class="card">' +
             '<div class="history-card-head">' +
               '<div>' +
-                '<div class="ex-name">' + w.date + ' · Day ' + w.day + cycleLabel + '</div>' +
-                '<div class="ex-meta">총 볼륨 ' + Math.round(vol).toLocaleString() + 'kg · ' + (w.exercises || []).length + '종목</div>' +
+                '<div class="ex-name">' + w.date + ' · Day ' + w.day + ' (' + (w.cycle || 1) + '사이클)</div>' +
+                '<div class="ex-meta">총 볼륨 ' + Math.round(vol).toLocaleString() + 'kg</div>' +
               '</div>' +
-              '<button type="button" class="btn btn-sm btn-danger" data-del="' + idx + '">삭제</button>' +
+              '<button class="btn btn-sm btn-danger" data-del="' + idx + '">삭제</button>' +
             '</div>' +
             '<div class="history-detail">' + detail + '</div>' +
-          '</div>'
-        );
-      }).join("");
+          '</div>';
+      }
+      wrap.innerHTML = html;
 
-      wrap.querySelectorAll("button[data-del]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.workouts.splice(Number(btn.dataset.del), 1);
+      var delBtns = wrap.querySelectorAll("button[data-del]");
+      for (var k = 0; k < delBtns.length; k++) {
+        delBtns[k].addEventListener("click", function() {
+          state.workouts.splice(Number(this.getAttribute("data-del")), 1);
           saveState();
           renderHistory();
           renderExercises();
           toast("기록 삭제됨");
         });
-      });
+      }
     }
 
-    // 백업 / 복원
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
+    document.getElementById("exportBtn").addEventListener("click", function() {
+      var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
       a.href = url;
       a.download = "lean-mass-backup-" + todayStr() + ".json";
       a.click();
@@ -1902,23 +1324,18 @@
       toast("JSON 백업 다운로드됨");
     });
 
-    document.getElementById("importBtn").addEventListener("click", () => {
+    document.getElementById("importBtn").addEventListener("click", function() {
       document.getElementById("importFile").click();
     });
-
-    document.getElementById("importFile").addEventListener("change", e => {
-      const file = e.target.files[0];
+    document.getElementById("importFile").addEventListener("change", function(e) {
+      var file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+      var reader = new FileReader();
+      reader.onload = function() {
         try {
-          const parsed = JSON.parse(reader.result);
+          var parsed = JSON.parse(reader.result);
           if (!Array.isArray(parsed.workouts)) throw new Error("invalid");
-          state = {
-            workouts: parsed.workouts.map(w => ({ ...w, cycle: w.cycle ? Number(w.cycle) : 1 })),
-            diets: parsed.diets || {},
-            swapHistory: Array.isArray(parsed.swapHistory) ? parsed.swapHistory : []
-          };
+          state = { workouts: parsed.workouts, diets: parsed.diets || {}, swaps: parsed.swaps || [] };
           saveState();
           renderExercises();
           renderDiet();
@@ -1929,24 +1346,25 @@
         }
       };
       reader.readAsText(file);
-      e.target.value = "";
     });
 
-    // 하단 내비게이션 탭 전환
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+    var navBtns = document.querySelectorAll(".nav-btn");
+    for (var n = 0; n < navBtns.length; n++) {
+      navBtns[n].addEventListener("click", function() {
+        var tab = this.getAttribute("data-tab");
+        for (var m = 0; m < navBtns.length; m++) {
+          if (navBtns[m] === this) navBtns[m].classList.add("active");
+          else navBtns[m].classList.remove("active");
+        }
         document.getElementById("tab-workout").classList.toggle("hidden", tab !== "workout");
         document.getElementById("tab-diet").classList.toggle("hidden", tab !== "diet");
         document.getElementById("tab-history").classList.toggle("hidden", tab !== "history");
         if (tab === "diet") renderDiet();
         if (tab === "history") renderHistory();
       });
-    });
+    }
 
-    // 초기 실행
-    loadDay(1, 1);
+    loadRoutine(1, 1);
     renderDiet();
     renderHistory();
   </script>
