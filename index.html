@@ -398,7 +398,7 @@
   <div class="topbar">
     <div class="title-wrap">
       <h1>린매스업 트래커</h1>
-      <p>가슴·등·어깨·하체 · 웜업3 / 탑1 / 백오프2</p>
+      <p>가슴·등·어깨·하체 · 탑셋 2종 · 증량추천 · v5</p>
     </div>
     <div class="icon-actions">
       <button class="btn btn-sm" id="exportBtn">백업</button>
@@ -609,90 +609,93 @@
       return sets;
     }
 
-    // 3사이클 × 4일 분할 (가슴 → 등 → 어깨 → 하체 순서 / 각 4~5종목)
+    // 3사이클 × 4일 분할 (가슴 → 등 → 어깨 → 하체 / 부위별 메인 4~5종목 + 탑셋 2종목 적용)
     var CYCLE_ROUTINES = {
       1: {
         1: { label: "Day 1", sub: "가슴·삼두", exercises: [
           { name: "바벨 벤치프레스", pattern: "press", useTopRamp: true, targetMin: 5, targetMax: 6, rest: 150, sets: makeMainTopSets(90, 5) },
-          { name: "인클라인 덤벨프레스", pattern: "press", useTopRamp: false, targetMin: 8, targetMax: 10, rest: 120, sets: makeStraightSets(22, 9, 3) },
+          { name: "인클라인 덤벨프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeMainTopSets(30, 8) },
+          { name: "딥스 (가슴 집중)", pattern: "press", useTopRamp: false, targetMin: 8, targetMax: 10, rest: 90, sets: makeStraightSets(10, 9, 3) },
           { name: "케이블 체스트 플라이", pattern: "press", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(15, 14, 3) },
-          { name: "트라이셉스 푸쉬다운", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(25, 14, 3) },
-          { name: "사이드 레터럴 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(10, 15, 3) }
+          { name: "머신 체스트 프레스", pattern: "press", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 90, sets: makeStraightSets(70, 11, 3) }
         ]},
         2: { label: "Day 2", sub: "등·이두", exercises: [
           { name: "컨벤셔널 데드리프트", pattern: "hinge", useTopRamp: true, targetMin: 4, targetMax: 5, rest: 150, sets: makeMainTopSets(125, 5) },
-          { name: "랫풀다운", pattern: "pull", useTopRamp: false, targetMin: 8, targetMax: 10, rest: 90, sets: makeStraightSets(60, 9, 3) },
+          { name: "랫풀다운", pattern: "pull", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeMainTopSets(65, 8) },
           { name: "시티드 케이블 로우", pattern: "pull", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 90, sets: makeStraightSets(50, 11, 3) },
-          { name: "페이스풀", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 15, 3) },
-          { name: "바벨 컬", pattern: "accessory", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 60, sets: makeStraightSets(25, 11, 3) }
+          { name: "원암 덤벨 로우", pattern: "pull", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 90, sets: makeStraightSets(30, 10, 3) },
+          { name: "페이스풀", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 15, 3) }
         ]},
         3: { label: "Day 3", sub: "어깨·팔", exercises: [
-          { name: "덤벨 숄더프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeMainTopSets(30, 7) },
+          { name: "덤벨 숄더프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeMainTopSets(30, 6) },
+          { name: "바벨 밀리터리 프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeMainTopSets(50, 7) },
           { name: "케이블 레터럴 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(10, 15, 4) },
           { name: "리어 델트 플라이", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(35, 14, 3) },
-          { name: "오버헤드 트라이셉스", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 14, 3) },
           { name: "덤벨 해머컬", pattern: "accessory", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 60, sets: makeStraightSets(15, 11, 3) }
         ]},
         4: { label: "Day 4", sub: "하체·코어", exercises: [
-          { name: "백스쿼트", pattern: "squat", useTopRamp: true, targetMin: 5, targetMax: 6, rest: 150, sets: makeMainTopSets(85, 6) },
-          { name: "레그 프레스", pattern: "squat", useTopRamp: false, targetMin: 8, targetMax: 10, rest: 120, sets: makeStraightSets(140, 10, 3) },
+          { name: "백스쿼트", pattern: "squat", useTopRamp: true, targetMin: 5, targetMax: 6, rest: 150, sets: makeMainTopSets(90, 6) },
+          { name: "레그 프레스", pattern: "squat", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeMainTopSets(160, 9) },
           { name: "라잉 레그 컬", pattern: "hinge", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 75, sets: makeStraightSets(35, 14, 3) },
-          { name: "레그 익스텐션", pattern: "squat", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(45, 14, 3) }
+          { name: "레그 익스텐션", pattern: "squat", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(45, 14, 3) },
+          { name: "카프 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(60, 15, 3) }
         ]}
       },
       2: {
         1: { label: "Day 1", sub: "가슴·삼두", exercises: [
           { name: "인클라인 바벨 프레스", pattern: "press", useTopRamp: true, targetMin: 5, targetMax: 7, rest: 150, sets: makeMainTopSets(75, 6) },
-          { name: "딥스 (가슴 집중)", pattern: "press", useTopRamp: false, targetMin: 8, targetMax: 10, rest: 120, sets: makeStraightSets(10, 9, 3) },
+          { name: "덤벨 플랫 프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeMainTopSets(32, 8) },
+          { name: "머신 체스트 프레스", pattern: "press", useTopRamp: false, targetMin: 8, targetMax: 10, rest: 90, sets: makeStraightSets(75, 9, 3) },
           { name: "인클라인 케이블 플라이", pattern: "press", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(15, 14, 3) },
-          { name: "오버헤드 트라이셉스", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 14, 3) },
-          { name: "머신 레터럴 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(35, 14, 3) }
+          { name: "딥스 (가슴 집중)", pattern: "press", useTopRamp: false, targetMin: 8, targetMax: 12, rest: 90, sets: makeStraightSets(10, 10, 3) }
         ]},
         2: { label: "Day 2", sub: "등·이두", exercises: [
           { name: "바벨 로우", pattern: "pull", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeMainTopSets(75, 7) },
-          { name: "풀업 / 어시스트 풀업", pattern: "pull", useTopRamp: false, targetMin: 8, targetMax: 10, rest: 90, sets: makeStraightSets(0, 9, 3) },
+          { name: "풀업 / 어시스트 풀업", pattern: "pull", useTopRamp: true, targetMin: 6, targetMax: 10, rest: 120, sets: makeMainTopSets(0, 8) },
           { name: "원암 덤벨 로우", pattern: "pull", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 90, sets: makeStraightSets(30, 11, 3) },
-          { name: "리어 델트 플라이", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(35, 14, 3) },
-          { name: "덤벨 컬", pattern: "accessory", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 60, sets: makeStraightSets(15, 11, 3) }
+          { name: "스트레이트암 풀다운", pattern: "pull", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 75, sets: makeStraightSets(25, 14, 3) },
+          { name: "리어 델트 플라이", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(35, 14, 3) }
         ]},
         3: { label: "Day 3", sub: "어깨·팔", exercises: [
           { name: "바벨 밀리터리 프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeMainTopSets(50, 7) },
+          { name: "머신 숄더프레스", pattern: "press", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeMainTopSets(65, 8) },
           { name: "덤벨 사이드 레터럴", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(10, 15, 4) },
           { name: "페이스풀", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 15, 3) },
-          { name: "로프 푸쉬다운", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(25, 14, 3) },
           { name: "이지바 컬", pattern: "accessory", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 60, sets: makeStraightSets(25, 11, 3) }
         ]},
         4: { label: "Day 4", sub: "하체·코어", exercises: [
-          { name: "루마니안 데드리프트", pattern: "hinge", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 150, sets: makeMainTopSets(90, 7) },
-          { name: "핵스쿼트 머신", pattern: "squat", useTopRamp: false, targetMin: 6, targetMax: 8, rest: 120, sets: makeStraightSets(80, 8, 3) },
+          { name: "루마니안 데드리프트", pattern: "hinge", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 150, sets: makeMainTopSets(95, 7) },
+          { name: "핵스쿼트 머신", pattern: "squat", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeMainTopSets(90, 8) },
           { name: "시티드 레그 컬", pattern: "hinge", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 75, sets: makeStraightSets(40, 14, 3) },
-          { name: "레그 익스텐션", pattern: "squat", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(45, 14, 3) }
+          { name: "레그 익스텐션", pattern: "squat", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(45, 14, 3) },
+          { name: "덤벨 스플릿 스쿼트", pattern: "squat", useTopRamp: false, targetMin: 8, targetMax: 12, rest: 90, sets: makeStraightSets(20, 10, 3) }
         ]}
       },
       3: {
         1: { label: "Day 1", sub: "가슴·삼두", exercises: [
           { name: "머신 체스트 프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeMainTopSets(90, 7) },
-          { name: "덤벨 플랫 프레스", pattern: "press", useTopRamp: false, targetMin: 8, targetMax: 10, rest: 120, sets: makeStraightSets(30, 9, 3) },
+          { name: "바벨 벤치프레스", pattern: "press", useTopRamp: true, targetMin: 5, targetMax: 6, rest: 150, sets: makeMainTopSets(90, 5) },
+          { name: "인클라인 덤벨프레스", pattern: "press", useTopRamp: false, targetMin: 8, targetMax: 10, rest: 90, sets: makeStraightSets(28, 9, 3) },
           { name: "케이블 체스트 플라이", pattern: "press", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(15, 14, 3) },
-          { name: "로프 푸쉬다운", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(25, 14, 3) },
-          { name: "케이블 레터럴 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(10, 15, 3) }
+          { name: "로프 푸쉬다운", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(25, 14, 3) }
         ]},
         2: { label: "Day 2", sub: "등·이두", exercises: [
           { name: "루마니안 데드리프트", pattern: "hinge", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 150, sets: makeMainTopSets(95, 7) },
-          { name: "티바로우 / 머신 로우", pattern: "pull", useTopRamp: false, targetMin: 8, targetMax: 10, rest: 90, sets: makeStraightSets(65, 9, 3) },
+          { name: "티바로우 / 머신 로우", pattern: "pull", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeMainTopSets(70, 9) },
+          { name: "랫풀다운", pattern: "pull", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 90, sets: makeStraightSets(55, 11, 3) },
           { name: "스트레이트암 풀다운", pattern: "pull", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 75, sets: makeStraightSets(25, 14, 3) },
-          { name: "페이스풀", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 15, 3) },
           { name: "해머 컬", pattern: "accessory", useTopRamp: false, targetMin: 10, targetMax: 12, rest: 60, sets: makeStraightSets(15, 11, 3) }
         ]},
         3: { label: "Day 3", sub: "어깨·팔", exercises: [
           { name: "머신 숄더프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeMainTopSets(65, 7) },
+          { name: "덤벨 숄더프레스", pattern: "press", useTopRamp: true, targetMin: 6, targetMax: 8, rest: 120, sets: makeMainTopSets(30, 6) },
           { name: "머신 레터럴 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(35, 14, 4) },
           { name: "리어 델트 플라이", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(35, 14, 3) },
-          { name: "원암 푸쉬다운", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(15, 14, 3) },
           { name: "케이블 컬", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(20, 14, 3) }
         ]},
         4: { label: "Day 4", sub: "하체·코어", exercises: [
-          { name: "레그 프레스", pattern: "squat", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeMainTopSets(150, 9) },
+          { name: "레그 프레스", pattern: "squat", useTopRamp: true, targetMin: 8, targetMax: 10, rest: 120, sets: makeMainTopSets(160, 9) },
+          { name: "백스쿼트", pattern: "squat", useTopRamp: true, targetMin: 5, targetMax: 6, rest: 150, sets: makeMainTopSets(90, 6) },
           { name: "덤벨 스플릿 스쿼트", pattern: "squat", useTopRamp: false, targetMin: 8, targetMax: 12, rest: 90, sets: makeStraightSets(20, 10, 3) },
           { name: "라잉 레그 컬", pattern: "hinge", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 75, sets: makeStraightSets(35, 14, 3) },
           { name: "카프 레이즈", pattern: "accessory", useTopRamp: false, targetMin: 12, targetMax: 15, rest: 60, sets: makeStraightSets(60, 15, 3) }
@@ -796,6 +799,9 @@
         return (b.date || "").localeCompare(a.date || "");
       });
 
+      var isDumbbell = ex.name.indexOf("덤벨") !== -1;
+      var step = isDumbbell ? 2 : 5;
+
       for (var i = 0; i < sorted.length; i++) {
         var w = sorted[i];
         var exList = w.exercises || [];
@@ -807,10 +813,14 @@
             var refR = Number(top.r) || 0;
             var tMax = ex.targetMax || 10;
             var tMin = ex.targetMin || 6;
-            var step = ex.useTopRamp ? 5 : 0;
-            if (refR >= tMax && step > 0) return { source: "동일종목", action: "up", recW: refW + step, delta: "+" + step + "kg", refW: refW, refR: refR };
-            if (refR <= tMin - 2 && refW >= step && step > 0) return { source: "동일종목", action: "down", recW: refW - step, delta: "-" + step + "kg", refW: refW, refR: refR };
-            return { source: "동일종목", action: "hold", recW: refW, delta: "유지", refW: refW, refR: refR };
+
+            if (refR >= tMax) {
+              return { source: "직전 기록", action: "up", recW: refW + step, delta: "+" + step + "kg 증량 추천", refW: refW, refR: refR };
+            }
+            if (refR <= tMin - 2 && refW >= step) {
+              return { source: "직전 기록", action: "down", recW: refW - step, delta: "-" + step + "kg 조절 추천", refW: refW, refR: refR };
+            }
+            return { source: "직전 기록", action: "hold", recW: refW, delta: "중량 유지", refW: refW, refR: refR };
           }
         }
       }
